@@ -1,0 +1,846 @@
+import type {
+  Locale,
+  OrderProcessingStatus,
+  PaymentStatus,
+  ScenarioId
+} from '../domain/orderTypes'
+
+export interface ProcessingStatusCopy {
+  label: string
+  shortLabel: string
+  description: string
+  stepHint: string
+}
+
+export interface PaymentStatusCopy {
+  label: string
+  description: string
+}
+
+export interface ScenarioPresetCopy {
+  label: string
+  shortLabel: string
+  description: string
+}
+
+export interface MessageSchema {
+  app: {
+    title: string
+    brandSubtitle: string
+    skipToContent: string
+  }
+  nav: {
+    request: string
+    documents: string
+    billing: string
+  }
+  theme: {
+    label: string
+    light: string
+    dark: string
+    auto: string
+  }
+  language: {
+    label: string
+    ru: string
+    en: string
+  }
+  scenarios: {
+    barLabel: string
+    barHint: string
+    resetButton: string
+    resetModalTitle: string
+    resetModalDescription: string
+    resetConfirm: string
+    resetCancel: string
+    items: Record<ScenarioId, ScenarioPresetCopy>
+  }
+  hero: {
+    requestBadge: string
+    requestTitlePrefix: string
+    createdAt: string
+    updatedAt: string
+    currencyLabel: string
+    payerLabel: string
+    matchedProgressLabel: string
+    matchedProgressTemplate: string
+    openDocuments: string
+    openRequisites: string
+  }
+  statuses: {
+    processingAxisLabel: string
+    paymentAxisLabel: string
+    processing: Record<OrderProcessingStatus, ProcessingStatusCopy>
+    payment: Record<PaymentStatus, PaymentStatusCopy>
+    stepperTitle: string
+    cancelledNotice: string
+    timelineTitle: string
+    timelineEmpty: string
+    nextStepLabel: string
+    callout: {
+      cancelledTitle: string
+      cancelledBody: string
+      cancelledNext: string
+      receivedTitle: string
+      receivedBody: string
+      receivedNext: string
+      matchingPendingTitle: string
+      matchingPendingBodyWithInvoice: string
+      matchingPendingBodyNoInvoice: string
+      matchingPendingNext: string
+      matchingCompleteTitle: string
+      matchingCompleteBody: string
+      matchingCompleteNext: string
+      offerReadyUnpaidTitle: string
+      offerReadyUnpaidBody: string
+      offerReadyUnpaidNext: string
+      offerReadyPaidTitle: string
+      offerReadyPaidBody: string
+      offerReadyPaidNext: string
+      offerReadyNotInvoicedTitle: string
+      offerReadyNotInvoicedBody: string
+      offerReadyNotInvoicedNext: string
+      confirmedPaidTitle: string
+      confirmedPaidBody: string
+      confirmedPaidNext: string
+      confirmedUnpaidTitle: string
+      confirmedUnpaidBody: string
+      confirmedUnpaidNext: string
+      shippingPaidTitle: string
+      shippingPaidBodyWaves: string
+      shippingPaidBodySingle: string
+      shippingPaidNext: string
+      shippingUnpaidTitle: string
+      shippingUnpaidBody: string
+      shippingUnpaidNext: string
+      completedPaidTitle: string
+      completedPaidBody: string
+      completedPaidNext: string
+      completedUnpaidTitle: string
+      completedUnpaidBody: string
+      completedUnpaidNext: string
+    }
+  }
+  paymentCard: {
+    title: string
+    invoiceNumberLabel: string
+    noInvoiceYet: string
+    preliminaryTotalLabel: string
+    finalTotalLabel: string
+    preliminaryCaveat: string
+    downloadPdf: string
+    openPdf: string
+    printSummary: string
+    trainingDisclaimer: string
+    states: {
+      unavailable: string
+      preliminary: string
+      ready: string
+      paid: string
+    }
+  }
+  positions: {
+    sectionTitle: string
+    sectionSubtitle: string
+    searchPlaceholder: string
+    statusFilterLabel: string
+    filterAll: string
+    filterMatched: string
+    filterPending: string
+    waveFilterLabel: string
+    waveAll: string
+    waveFast: string
+    waveStandard: string
+    wavePending: string
+    columns: {
+      index: string
+      itemMapping: string
+      sku: string
+      quantity: string
+      unitPrice: string
+      lineTotal: string
+      shippingEta: string
+      status: string
+    }
+    clientRequestLabel: string
+    supplierOfferLabel: string
+    skuLabel: string
+    matchedBadge: string
+    pendingBadge: string
+    pendingPriceAndEta: string
+    pendingSupplierPlaceholder: string
+    preliminarySummaryTitle: string
+    finalSummaryTitle: string
+    preliminarySummaryCaveat: string
+    shippingWavesSummary: string
+    emptyTitle: string
+    emptyDescription: string
+    resetFilters: string
+  }
+  documents: {
+    title: string
+    subtitle: string
+    invoiceCardTitle: string
+    invoiceUnavailableTitle: string
+    invoiceUnavailableDescription: string
+    trainingBadge: string
+    downloadAction: string
+    openAction: string
+    printSectionTitle: string
+    printSectionDescription: string
+    printAction: string
+  }
+  requisites: {
+    title: string
+    subtitle: string
+    fictionalBadge: string
+    fields: {
+      name: string
+      inn: string
+      kpp: string
+      address: string
+      email: string
+    }
+    copyAction: string
+    copiedToast: string
+    copyFailedToast: string
+  }
+  comments: {
+    title: string
+    subtitle: string
+    placeholder: string
+    submitAction: string
+    emptyState: string
+    liveAdded: string
+    liveEmptyError: string
+    roles: {
+      buyer: string
+      manager: string
+    }
+  }
+  notFound: {
+    code: string
+    title: string
+    description: string
+    backToRequest: string
+  }
+}
+
+export const MESSAGES: Record<Locale, MessageSchema> = {
+  ru: {
+    app: {
+      title: 'Кабинет покупателя',
+      brandSubtitle: 'Портал заявок B2B',
+      skipToContent: 'Перейти к содержимому'
+    },
+    nav: {
+      request: 'Заявка',
+      documents: 'Документы',
+      billing: 'Реквизиты'
+    },
+    theme: {
+      label: 'Тема',
+      light: 'Светлая',
+      dark: 'Тёмная',
+      auto: 'Авто'
+    },
+    language: {
+      label: 'Язык',
+      ru: 'RU',
+      en: 'EN'
+    },
+    scenarios: {
+      barLabel: 'Демо-сценарий состояния',
+      barHint: 'Переключайте этапы, чтобы посмотреть реакцию статусов, счёта и позиций',
+      resetButton: 'Сбросить демо',
+      resetModalTitle: 'Сбросить состояние демо?',
+      resetModalDescription:
+        'Будет восстановлена исходная заявка №853933 (9 из 10 позиций подобраны, счёт не оплачен), а добавленные комментарии будут удалены.',
+      resetConfirm: 'Сбросить',
+      resetCancel: 'Отмена',
+      items: {
+        received_no_invoice: {
+          label: 'Получена (0/10), без счёта',
+          shortLabel: '0/10 • Без счёта',
+          description: 'Заявка принята в работу, менеджер приступает к подбору позиций.'
+        },
+        matching_unpaid: {
+          label: 'Подбор (9/10), счёт не оплачен',
+          shortLabel: '9/10 • Подбор',
+          description: 'Девять позиций подобраны, позиция №10 ожидает уточнения.'
+        },
+        offer_ready_unpaid: {
+          label: 'Предложение готово (10/10), к оплате',
+          shortLabel: '10/10 • К оплате',
+          description: 'Все 10 позиций подобраны, итоговый счёт готов к оплате.'
+        },
+        paid_shipping_prep: {
+          label: 'Оплачен (10/10), отгрузка по волнам',
+          shortLabel: '10/10 • Отгрузка',
+          description: 'Оплата получена, позиции переданы в сборку и доставку.'
+        },
+        completed_paid: {
+          label: 'Выполнена и оплачена (10/10)',
+          shortLabel: '10/10 • Выполнена',
+          description: 'Заказ полностью доставлен и закрыт документами.'
+        }
+      }
+    },
+    hero: {
+      requestBadge: 'Активная заявка',
+      requestTitlePrefix: 'Заявка №',
+      createdAt: 'Создана',
+      updatedAt: 'Обновлена',
+      currencyLabel: 'Валюта',
+      payerLabel: 'Плательщик',
+      matchedProgressLabel: 'Подбор позиций',
+      matchedProgressTemplate: '{matched} из {total} подобрано',
+      openDocuments: 'Все документы',
+      openRequisites: 'Реквизиты плательщика'
+    },
+    statuses: {
+      processingAxisLabel: 'Статус заявки',
+      paymentAxisLabel: 'Статус оплаты',
+      processing: {
+        received: {
+          label: 'Заявка получена',
+          shortLabel: 'Получена',
+          description: 'Менеджер проверяет состав запроса и начинает подбор у поставщиков.',
+          stepHint: 'Регистрация заявки'
+        },
+        matching: {
+          label: 'Подбор позиций',
+          shortLabel: 'Подбор',
+          description: 'Часть позиций уже подобрана, по оставшимся уточняются наличие и сроки.',
+          stepHint: 'Сверка номенклатуры'
+        },
+        offer_ready: {
+          label: 'Предложение и счёт готовы',
+          shortLabel: 'Счёт готов',
+          description: 'Все позиции подобраны, сформированы итоговые условия и счёт на оплату.',
+          stepHint: 'Фиксация цены'
+        },
+        confirmed: {
+          label: 'Согласовано, ждёт отгрузки',
+          shortLabel: 'Согласовано',
+          description: 'Состав и условия подтверждены, заказ готовится к передаче на склад.',
+          stepHint: 'Подготовка склада'
+        },
+        shipping: {
+          label: 'Отгружается / в пути',
+          shortLabel: 'Отгружается',
+          description: 'Позиции отгружаются согласно согласованным волнам поставки.',
+          stepHint: 'Доставка партий'
+        },
+        completed: {
+          label: 'Выполнена',
+          shortLabel: 'Выполнена',
+          description: 'Все позиции доставлены покупателю, заявка закрыта.',
+          stepHint: 'Заказ доставлен'
+        },
+        cancelled: {
+          label: 'Отменена',
+          shortLabel: 'Отменена',
+          description: 'Работа по заявке прекращена.',
+          stepHint: 'Отмена'
+        }
+      },
+      payment: {
+        not_invoiced: {
+          label: 'Счёт не выставлен',
+          description: 'Счёт будет сформирован после первичного подбора позиций.'
+        },
+        unpaid: {
+          label: 'Не оплачен',
+          description: 'Ожидается поступление оплаты по выставленному счёту.'
+        },
+        partially_paid: {
+          label: 'Оплачен частично',
+          description: 'Получена часть суммы, ожидается доплата остатка по счёту.'
+        },
+        paid: {
+          label: 'Оплачен',
+          description: 'Оплата поступила в полном объёме.'
+        }
+      },
+      stepperTitle: 'Этапы исполнения заявки',
+      cancelledNotice: 'Заявка отменена. История изменений сохранена ниже.',
+      timelineTitle: 'История событий',
+      timelineEmpty: 'События по заявке пока не зафиксированы.',
+      nextStepLabel: 'Следующий шаг',
+      callout: {
+        cancelledTitle: 'Заявка отменена',
+        cancelledBody: 'Обработка заявки №{number} остановлена. При необходимости оформите новый запрос менеджеру.',
+        cancelledNext: 'Свяжитесь с менеджером в комментариях, если нужно возобновить поставку.',
+        receivedTitle: 'Заявка принята, начинается подбор',
+        receivedBody:
+          'Подобрано {matched} из {total} позиций. Менеджер сопоставляет запрошенную номенклатуру со складами поставщиков.',
+        receivedNext: 'Дождитесь первых подобранных позиций и формирования предварительного счёта.',
+        matchingPendingTitle: 'Подобрано {matched} из {total} позиций на {totalSum}',
+        matchingPendingBodyWithInvoice:
+          'По {pending} позиции ещё уточняются наличие, цена и срок отгрузки. Счёт {invoice} носит предварительный характер и обновится после завершения подбора.',
+        matchingPendingBodyNoInvoice:
+          'По {pending} позиции ещё уточняются наличие, цена и срок отгрузки. Счёт будет выставлен после уточнения.',
+        matchingPendingNext:
+          'Ожидайте завершения подбора оставшейся позиции или согласуйте отгрузку уже подобранных {matched} позиций.',
+        matchingCompleteTitle: 'Все {total} позиций подобраны',
+        matchingCompleteBody:
+          'Сумма по подобранным позициям составила {totalSum}. Менеджер финализирует коммерческое предложение и условия счёта.',
+        matchingCompleteNext: 'Проверьте состав подобранных позиций и дождитесь перевода заявки в статус «Предложение и счёт готовы».',
+        offerReadyUnpaidTitle: 'Предложение готово, ожидается оплата',
+        offerReadyUnpaidBody:
+          'Все {total} позиций подобраны на итоговую сумму {totalSum}. Счёт {invoice} сформирован и доступен для скачивания в PDF.',
+        offerReadyUnpaidNext: 'Скачайте счёт {invoice}, проверьте реквизиты плательщика и проведите оплату для запуска отгрузки.',
+        offerReadyPaidTitle: 'Предложение согласовано и оплачено',
+        offerReadyPaidBody:
+          'Оплата на сумму {totalSum} подтверждена. Заказ переводится в подготовку отгрузки по графику.',
+        offerReadyPaidNext: 'Ожидайте подтверждения комплектации и передачи первой волны на доставку.',
+        offerReadyNotInvoicedTitle: 'Предложение готово, ожидается выпуск счёта',
+        offerReadyNotInvoicedBody:
+          'Все {total} позиций согласованы на сумму {totalSum}. Менеджер формирует документ для оплаты.',
+        offerReadyNotInvoicedNext: 'После выпуска счёта он появится в карточке оплаты и разделе «Документы».',
+        confirmedPaidTitle: 'Заказ согласован и оплачен',
+        confirmedPaidBody:
+          'Оплата на сумму {totalSum} поступила. Склад резервирует позиции и готовит отправку по согласованным срокам.',
+        confirmedPaidNext: 'Ожидайте смены статуса на «Отгружается / в пути» и уведомлений по партиям.',
+        confirmedUnpaidTitle: 'Состав согласован, ожидается оплата',
+        confirmedUnpaidBody:
+          'Итоговая сумма составляет {totalSum}. Для запуска отгрузки необходимо оплатить счёт {invoice}.',
+        confirmedUnpaidNext: 'Проведите оплату по счёту {invoice}, чтобы зафиксировать сроки 2–3 и 5–7 рабочих дней.',
+        shippingPaidTitle: 'Заказ оплачен и отгружается',
+        shippingPaidBodyWaves:
+          'Первая волна ({fastCount} поз., 2–3 раб. дня) передана в доставку, вторая волна ({standardCount} поз., 5–7 раб. дней) комплектуется на складе.',
+        shippingPaidBodySingle:
+          'Оплаченные позиции ({total} шт. позиций) находятся в процессе отгрузки и доставки.',
+        shippingPaidNext: 'Отслеживайте поступление партий и финальные закрывающие документы.',
+        shippingUnpaidTitle: 'Идёт отгрузка при незавершённой оплате',
+        shippingUnpaidBody:
+          'Отгрузка выполняется по согласованию. Текущий статус оплаты: {paymentLabel}.',
+        shippingUnpaidNext: 'Уточните график расчётов с менеджером или закройте остаток по счёту.',
+        completedPaidTitle: 'Заявка полностью выполнена и оплачена',
+        completedPaidBody:
+          'Все {total} позиций на сумму {totalSum} доставлены покупателю, расчёты полностью закрыты.',
+        completedPaidNext: 'При необходимости скачайте копию счёта или распечатайте сводку заявки.',
+        completedUnpaidTitle: 'Поставка завершена, ожидается закрытие оплаты',
+        completedUnpaidBody:
+          'Все {total} позиций доставлены. Текущий статус оплаты: {paymentLabel}.',
+        completedUnpaidNext: 'Завершите оплату по счёту и сохраните закрывающие документы.'
+      }
+    },
+    paymentCard: {
+      title: 'Оплата и счёт',
+      invoiceNumberLabel: 'Номер счёта',
+      noInvoiceYet: 'Счёт ещё не выставлен',
+      preliminaryTotalLabel: 'Предварительная сумма',
+      finalTotalLabel: 'Итоговая сумма',
+      preliminaryCaveat:
+        'Сумма рассчитана по {matched} из {total} позиций и изменится после подбора позиции №10.',
+      downloadPdf: 'Скачать счёт (PDF)',
+      openPdf: 'Открыть PDF',
+      printSummary: 'Версия для печати',
+      trainingDisclaimer: 'Учебный счёт. Не для реальных платежей.',
+      states: {
+        unavailable: 'Не выставлен',
+        preliminary: 'Предварительный',
+        ready: 'Готов к оплате',
+        paid: 'Оплачен'
+      }
+    },
+    positions: {
+      sectionTitle: 'Позиции заявки',
+      sectionSubtitle: 'Сопоставление вашего запроса с номенклатурой поставщика и сроками отгрузки',
+      searchPlaceholder: 'Поиск по названию, предложению поставщика или артикулу…',
+      statusFilterLabel: 'Статус позиции',
+      filterAll: 'Все ({count})',
+      filterMatched: 'Подобрано ({count})',
+      filterPending: 'Ожидает подбора ({count})',
+      waveFilterLabel: 'Срок отгрузки',
+      waveAll: 'Все сроки',
+      waveFast: '2–3 раб. дня',
+      waveStandard: '5–7 раб. дней',
+      wavePending: 'Уточняется',
+      columns: {
+        index: '№',
+        itemMapping: 'Позиция (запрос → предложение)',
+        sku: 'Артикул',
+        quantity: 'Кол-во',
+        unitPrice: 'Цена за ед.',
+        lineTotal: 'Сумма',
+        shippingEta: 'Срок отгрузки',
+        status: 'Статус'
+      },
+      clientRequestLabel: 'Ваш запрос',
+      supplierOfferLabel: 'Позиция поставщика',
+      skuLabel: 'Артикул',
+      matchedBadge: 'Подобрано',
+      pendingBadge: 'Ожидает подбора',
+      pendingPriceAndEta: 'Цена и срок уточняются',
+      pendingSupplierPlaceholder: 'Вариант поставщика подбирается',
+      preliminarySummaryTitle: 'Предварительный итог по {matched} из {total} позиций',
+      finalSummaryTitle: 'Итого по {total} позициям',
+      preliminarySummaryCaveat:
+        'Позиция №10 пока не включена в расчёт. После подтверждения наличия и цены менеджер обновит итог и счёт.',
+      shippingWavesSummary: 'Волны отгрузки: {fast} поз. за 2–3 раб. дня · {standard} поз. за 5–7 раб. дней',
+      emptyTitle: 'По текущим фильтрам позиции не найдены',
+      emptyDescription: 'Попробуйте изменить поисковый запрос или сбросить фильтры статуса и срока отгрузки.',
+      resetFilters: 'Сбросить фильтры'
+    },
+    documents: {
+      title: 'Документы по заявке',
+      subtitle: 'Счёт на оплату и печатная форма заявки №{number}',
+      invoiceCardTitle: 'Счёт на оплату',
+      invoiceUnavailableTitle: 'Счёт пока не сформирован',
+      invoiceUnavailableDescription:
+        'Документ появится после того, как менеджер подберёт позиции и выставит счёт.',
+      trainingBadge: 'Учебный документ',
+      downloadAction: 'Скачать PDF',
+      openAction: 'Открыть в новой вкладке',
+      printSectionTitle: 'Печатная сводка заказа',
+      printSectionDescription:
+        'Подготовленная светлая версия с таблицей позиций, сроками и суммой для печати или сохранения в PDF.',
+      printAction: 'Распечатать сводку'
+    },
+    requisites: {
+      title: 'Реквизиты плательщика',
+      subtitle: 'Данные контрагента, указанные для оформления счёта и поставки',
+      fictionalBadge: 'Вымышленные учебные реквизиты',
+      fields: {
+        name: 'Наименование',
+        inn: 'ИНН',
+        kpp: 'КПП',
+        address: 'Юридический адрес',
+        email: 'Электронная почта'
+      },
+      copyAction: 'Копировать',
+      copiedToast: 'Скопировано: {label}',
+      copyFailedToast: 'Не удалось скопировать в буфер обмена'
+    },
+    comments: {
+      title: 'Комментарии и вопросы по заявке',
+      subtitle: 'Уточнения по заменам, срокам отгрузки и документам сохраняются в браузере',
+      placeholder: 'Напишите вопрос менеджеру по позициям или срокам отгрузки…',
+      submitAction: 'Отправить комментарий',
+      emptyState: 'Комментариев пока нет. Задайте вопрос менеджеру выше.',
+      liveAdded: 'Комментарий добавлен и сохранён.',
+      liveEmptyError: 'Введите текст комментария перед отправкой.',
+      roles: {
+        buyer: 'Покупатель',
+        manager: 'Менеджер'
+      }
+    },
+    notFound: {
+      code: '404',
+      title: 'Страница не найдена',
+      description: 'Запрошенный раздел отсутствует в кабинете покупателя. Вернитесь к активной заявке.',
+      backToRequest: 'К заявке №{number}'
+    }
+  },
+  en: {
+    app: {
+      title: 'Buyer Cabinet',
+      brandSubtitle: 'B2B Order Portal',
+      skipToContent: 'Skip to content'
+    },
+    nav: {
+      request: 'Request',
+      documents: 'Documents',
+      billing: 'Billing'
+    },
+    theme: {
+      label: 'Theme',
+      light: 'Light',
+      dark: 'Dark',
+      auto: 'Auto'
+    },
+    language: {
+      label: 'Language',
+      ru: 'RU',
+      en: 'EN'
+    },
+    scenarios: {
+      barLabel: 'Demo state scenario',
+      barHint: 'Switch stages to preview how statuses, invoice availability, and line items respond',
+      resetButton: 'Reset demo',
+      resetModalTitle: 'Reset demo state?',
+      resetModalDescription:
+        'This will restore the initial request #853933 (9 of 10 items matched, invoice unpaid) and remove added comments.',
+      resetConfirm: 'Reset',
+      resetCancel: 'Cancel',
+      items: {
+        received_no_invoice: {
+          label: 'Received (0/10), no invoice',
+          shortLabel: '0/10 • No invoice',
+          description: 'Request received; manager is starting supplier matching.'
+        },
+        matching_unpaid: {
+          label: 'Matching (9/10), unpaid',
+          shortLabel: '9/10 • Matching',
+          description: 'Nine items matched; item #10 is pending sourcing.'
+        },
+        offer_ready_unpaid: {
+          label: 'Offer ready (10/10), unpaid',
+          shortLabel: '10/10 • Ready to pay',
+          description: 'All 10 items matched; final invoice is ready for payment.'
+        },
+        paid_shipping_prep: {
+          label: 'Paid (10/10), shipping waves',
+          shortLabel: '10/10 • Shipping',
+          description: 'Payment received; items are in dispatch and assembly.'
+        },
+        completed_paid: {
+          label: 'Completed & paid (10/10)',
+          shortLabel: '10/10 • Completed',
+          description: 'Order fully delivered and settled.'
+        }
+      }
+    },
+    hero: {
+      requestBadge: 'Active request',
+      requestTitlePrefix: 'Request #',
+      createdAt: 'Created',
+      updatedAt: 'Updated',
+      currencyLabel: 'Currency',
+      payerLabel: 'Payer',
+      matchedProgressLabel: 'Item matching',
+      matchedProgressTemplate: '{matched} of {total} matched',
+      openDocuments: 'All documents',
+      openRequisites: 'Billing details'
+    },
+    statuses: {
+      processingAxisLabel: 'Request status',
+      paymentAxisLabel: 'Payment status',
+      processing: {
+        received: {
+          label: 'Request received',
+          shortLabel: 'Received',
+          description: 'Manager is reviewing the line items and starting supplier matching.',
+          stepHint: 'Request logged'
+        },
+        matching: {
+          label: 'Matching items',
+          shortLabel: 'Matching',
+          description: 'Most items are matched; stock and lead times for remaining items are being verified.',
+          stepHint: 'Sourcing lines'
+        },
+        offer_ready: {
+          label: 'Offer & invoice ready',
+          shortLabel: 'Offer ready',
+          description: 'All items are matched and the final commercial offer and invoice are ready.',
+          stepHint: 'Price locked'
+        },
+        confirmed: {
+          label: 'Confirmed, awaiting dispatch',
+          shortLabel: 'Confirmed',
+          description: 'Items and terms are confirmed; warehouse preparation is queued.',
+          stepHint: 'Warehouse prep'
+        },
+        shipping: {
+          label: 'Shipping / in transit',
+          shortLabel: 'Shipping',
+          description: 'Items are being dispatched in the scheduled delivery waves.',
+          stepHint: 'Wave delivery'
+        },
+        completed: {
+          label: 'Completed',
+          shortLabel: 'Completed',
+          description: 'All items have been delivered and the request is closed.',
+          stepHint: 'Delivered'
+        },
+        cancelled: {
+          label: 'Cancelled',
+          shortLabel: 'Cancelled',
+          description: 'Processing for this request has been stopped.',
+          stepHint: 'Cancelled'
+        }
+      },
+      payment: {
+        not_invoiced: {
+          label: 'Not invoiced',
+          description: 'An invoice will be issued once initial item matching completes.'
+        },
+        unpaid: {
+          label: 'Unpaid',
+          description: 'Awaiting payment against the issued invoice.'
+        },
+        partially_paid: {
+          label: 'Partially paid',
+          description: 'Partial payment received; remaining balance is pending.'
+        },
+        paid: {
+          label: 'Paid',
+          description: 'Paid in full.'
+        }
+      },
+      stepperTitle: 'Fulfillment stages',
+      cancelledNotice: 'Request cancelled. Event history is preserved below.',
+      timelineTitle: 'Activity timeline',
+      timelineEmpty: 'No events recorded for this request yet.',
+      nextStepLabel: 'Next step',
+      callout: {
+        cancelledTitle: 'Request cancelled',
+        cancelledBody: 'Processing for request #{number} has stopped. Open a new inquiry if needed.',
+        cancelledNext: 'Leave a note below to contact your manager about reopening supply.',
+        receivedTitle: 'Request received, sourcing started',
+        receivedBody:
+          '{matched} of {total} items matched so far. Your manager is mapping requested items to supplier stock.',
+        receivedNext: 'Wait for initial matched items and a preliminary invoice.',
+        matchingPendingTitle: '{matched} of {total} items matched for {totalSum}',
+        matchingPendingBodyWithInvoice:
+          'Stock, price, and lead time are still being confirmed for {pending} pending item. Invoice {invoice} is preliminary and will update once sourcing finishes.',
+        matchingPendingBodyNoInvoice:
+          'Stock, price, and lead time are still being confirmed for {pending} pending item. An invoice will be issued once confirmed.',
+        matchingPendingNext:
+          'Wait for sourcing on the pending item, or confirm dispatch terms for the {matched} matched items.',
+        matchingCompleteTitle: 'All {total} items matched',
+        matchingCompleteBody:
+          'Matched line items total {totalSum}. Your manager is finalizing the offer and invoice terms.',
+        matchingCompleteNext: 'Review the matched items below while the request transitions to Offer ready.',
+        offerReadyUnpaidTitle: 'Offer ready, awaiting payment',
+        offerReadyUnpaidBody:
+          'All {total} items are matched for a final total of {totalSum}. Invoice {invoice} is ready for PDF download.',
+        offerReadyUnpaidNext: 'Download invoice {invoice}, verify billing details, and submit payment to start dispatch.',
+        offerReadyPaidTitle: 'Offer confirmed and paid',
+        offerReadyPaidBody:
+          'Payment of {totalSum} is confirmed. The order is moving into scheduled dispatch preparation.',
+        offerReadyPaidNext: 'Watch for warehouse dispatch confirmation on the first shipping wave.',
+        offerReadyNotInvoicedTitle: 'Offer ready, invoice pending',
+        offerReadyNotInvoicedBody:
+          'All {total} items are confirmed for {totalSum}. Your manager is generating the invoice document.',
+        offerReadyNotInvoicedNext: 'Once issued, the PDF invoice will appear in the Payment card and Documents view.',
+        confirmedPaidTitle: 'Order confirmed and paid',
+        confirmedPaidBody:
+          'Payment of {totalSum} has been received. Warehouse teams are allocating stock for scheduled dispatch.',
+        confirmedPaidNext: 'Status will advance to Shipping as soon as the first wave leaves the warehouse.',
+        confirmedUnpaidTitle: 'Order confirmed, awaiting payment',
+        confirmedUnpaidBody:
+          'Confirmed total is {totalSum}. Payment of invoice {invoice} is required to initiate shipment.',
+        confirmedUnpaidNext: 'Pay invoice {invoice} to lock in the 2–3 and 5–7 business day shipping windows.',
+        shippingPaidTitle: 'Order paid and shipping',
+        shippingPaidBodyWaves:
+          'Wave 1 ({fastCount} items, 2–3 bus. days) is dispatched; Wave 2 ({standardCount} items, 5–7 bus. days) is in warehouse assembly.',
+        shippingPaidBodySingle:
+          'All {total} paid line items are currently in dispatch and transit.',
+        shippingPaidNext: 'Track incoming shipments and download closing documents once delivered.',
+        shippingUnpaidTitle: 'Shipping in progress with pending payment',
+        shippingUnpaidBody:
+          'Shipment is proceeding by agreement. Current payment status: {paymentLabel}.',
+        shippingUnpaidNext: 'Confirm payment schedule with your manager or settle the invoice balance.',
+        completedPaidTitle: 'Request completed and paid',
+        completedPaidBody:
+          'All {total} items totaling {totalSum} have been delivered and settled in full.',
+        completedPaidNext: 'Download your invoice copy or print the order summary for your records.',
+        completedUnpaidTitle: 'Delivery completed, payment settlement pending',
+        completedUnpaidBody:
+          'All {total} items have been delivered. Current payment status: {paymentLabel}.',
+        completedUnpaidNext: 'Complete invoice payment and archive your closing documents.'
+      }
+    },
+    paymentCard: {
+      title: 'Payment & Invoice',
+      invoiceNumberLabel: 'Invoice number',
+      noInvoiceYet: 'Not invoiced yet',
+      preliminaryTotalLabel: 'Preliminary total',
+      finalTotalLabel: 'Final total',
+      preliminaryCaveat:
+        'Calculated for {matched} of {total} items; total will update once item #10 is priced.',
+      downloadPdf: 'Download invoice (PDF)',
+      openPdf: 'Open PDF',
+      printSummary: 'Print summary',
+      trainingDisclaimer: 'Training invoice. Not for real payments.',
+      states: {
+        unavailable: 'Not invoiced',
+        preliminary: 'Preliminary',
+        ready: 'Ready to pay',
+        paid: 'Paid'
+      }
+    },
+    positions: {
+      sectionTitle: 'Order Line Items',
+      sectionSubtitle: 'Requested items paired with supplier proposals and shipping windows',
+      searchPlaceholder: 'Search by client name, supplier item, or SKU…',
+      statusFilterLabel: 'Item status',
+      filterAll: 'All ({count})',
+      filterMatched: 'Matched ({count})',
+      filterPending: 'Pending ({count})',
+      waveFilterLabel: 'Shipping wave',
+      waveAll: 'All waves',
+      waveFast: '2–3 bus. days',
+      waveStandard: '5–7 bus. days',
+      wavePending: 'Pending ETA',
+      columns: {
+        index: '#',
+        itemMapping: 'Item (request → supplier proposal)',
+        sku: 'SKU',
+        quantity: 'Qty',
+        unitPrice: 'Unit price',
+        lineTotal: 'Subtotal',
+        shippingEta: 'Shipping ETA',
+        status: 'Status'
+      },
+      clientRequestLabel: 'Your request',
+      supplierOfferLabel: 'Supplier item',
+      skuLabel: 'SKU',
+      matchedBadge: 'Matched',
+      pendingBadge: 'Pending sourcing',
+      pendingPriceAndEta: 'Price & ETA pending',
+      pendingSupplierPlaceholder: 'Supplier option is being sourced',
+      preliminarySummaryTitle: 'Preliminary subtotal for {matched} of {total} items',
+      finalSummaryTitle: 'Total for {total} items',
+      preliminarySummaryCaveat:
+        'Item #10 is excluded from the total until availability and pricing are confirmed.',
+      shippingWavesSummary: 'Shipping waves: {fast} items in 2–3 bus. days · {standard} items in 5–7 bus. days',
+      emptyTitle: 'No items match your current filters',
+      emptyDescription: 'Try adjusting your search query or resetting the status and shipping wave filters.',
+      resetFilters: 'Reset filters'
+    },
+    documents: {
+      title: 'Request Documents',
+      subtitle: 'Invoice and printable summary for request #{number}',
+      invoiceCardTitle: 'Payment Invoice',
+      invoiceUnavailableTitle: 'No invoice issued yet',
+      invoiceUnavailableDescription:
+        'The invoice document will appear here once items are matched and billed.',
+      trainingBadge: 'Training document',
+      downloadAction: 'Download PDF',
+      openAction: 'Open in new tab',
+      printSectionTitle: 'Printable Order Summary',
+      printSectionDescription:
+        'Clean light-paper layout with line items, shipping waves, and totals for printing or saving as PDF.',
+      printAction: 'Print summary'
+    },
+    requisites: {
+      title: 'Payer Billing Details',
+      subtitle: 'Counterparty details used for invoicing and delivery paperwork',
+      fictionalBadge: 'Fictional training details',
+      fields: {
+        name: 'Company name',
+        inn: 'Tax ID (INN)',
+        kpp: 'KPP',
+        address: 'Registered address',
+        email: 'Email'
+      },
+      copyAction: 'Copy',
+      copiedToast: 'Copied: {label}',
+      copyFailedToast: 'Could not copy to clipboard'
+    },
+    comments: {
+      title: 'Comments & Questions',
+      subtitle: 'Notes on substitutions, shipping waves, and documents are saved locally in your browser',
+      placeholder: 'Ask your manager about item specs or shipping lead times…',
+      submitAction: 'Post comment',
+      emptyState: 'No comments yet. Post a question to your manager above.',
+      liveAdded: 'Comment posted and saved.',
+      liveEmptyError: 'Please enter a comment before submitting.',
+      roles: {
+        buyer: 'Buyer',
+        manager: 'Manager'
+      }
+    },
+    notFound: {
+      code: '404',
+      title: 'Page not found',
+      description: 'The requested section does not exist in this cabinet. Return to your active request.',
+      backToRequest: 'Back to request #{number}'
+    }
+  }
+}

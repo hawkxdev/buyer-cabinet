@@ -95,11 +95,11 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: `tests/domain/orderStatus.spec.ts`, `tests/services/orderRepository.spec.ts` — unit tests for arithmetic (`13178600` kopecks), pending item invariants, status transitions, scenario presets, and storage resilience
 
 **Tasks:**
-- [ ] Define `OrderRequest`, `OrderItem` (`clientName`, `supplierName`, `supplierSku`, `shippingEta`, `status: 'matched' | 'pending'`), two-axis status enums, `Zod` schemas, and exact kopeck money formatting utilities
-- [ ] Implement `resolveRequestStatusPresentation` and status transition matrix cleanly separating processing lifecycle from payment status, including stepper steps, timeline events, action-required callouts, and invoice download availability
-- [ ] Add cleaned `src/data/seedOrder.json` (`№853933`, 9 matched items totaling `131 786,00 ₽` across two shipping lead times + item #10 pending, fictional payer details), copy `public/documents/invoice-demo.pdf`, and build `datasetAdapter.ts`
-- [ ] Create 5 realistic scenario presets (`src/data/scenarioPresets.ts`) and implement `OrderRepository` + `LocalStorageOrderRepository` with `try/catch` private-mode fallback, comment persistence, scenario switching, and reset
-- [ ] Write and run unit tests verifying kopeck totals, pending-item exclusion from priced totals without zero-price misrepresentation, two-axis presentation consistency, and repository fallback behavior
+- [x] Define `OrderRequest`, `OrderItem` (`clientName`, `supplierName`, `supplierSku`, `shippingEta`, `status: 'matched' | 'pending'`), two-axis status enums, `Zod` schemas, and exact kopeck money formatting utilities
+- [x] Implement `resolveRequestStatusPresentation` and status transition matrix cleanly separating processing lifecycle from payment status, including stepper steps, timeline events, action-required callouts, and invoice download availability
+- [x] Add cleaned `src/data/seedOrder.json` (`№853933`, 9 matched items totaling `131 786,00 ₽` across two shipping lead times + item #10 pending, fictional payer details), copy `public/documents/invoice-demo.pdf`, and build `datasetAdapter.ts`
+- [x] Create 5 realistic scenario presets (`src/data/scenarioPresets.ts`) and implement `OrderRepository` + `LocalStorageOrderRepository` with `try/catch` private-mode fallback, comment persistence, scenario switching, and reset
+- [x] Write and run unit tests verifying kopeck totals, pending-item exclusion from priced totals without zero-price misrepresentation, two-axis presentation consistency, and repository fallback behavior
 
 **Verification:**
 - *Technical:* `npm run test:run`, `npm run typecheck`, and `npm run lint` pass with 100% pass rate on domain and repository suites.
