@@ -2,13 +2,13 @@
 
 **Architecture Reference:** [ADR-0001](../../adr/0001-frontend-stack-and-architecture.md)
 **Date:** 2026-12-20
-**Status:** Planned (pre-implementation, aligned with B2B request workflow)
+**Status:** In Progress (Stage 1A complete; Stage 1B next)
 
 ## Overview
 
 `buyer-cabinet` is a standalone buyer-facing web cabinet prototype for a trading company's B2B order request workflow. Opening the application loads the buyer's active request (`№853933`) directly without authentication, showing what is happening with the request, which supplier items have been matched against the buyer's requested lines, what remains pending, the preliminary total, shipping lead times, and a working PDF invoice download.
 
-The codebase separates four responsibilities: typed domain logic with two independent status axes (`src/domain/`), dataset normalization and Zod validation (`src/data/`), an async repository abstraction (`src/services/orderRepository.ts`), and thin reactive views (`src/stores/`, `src/pages/`, `src/components/`). The application builds as a self-contained static SPA on `Vue 3.5`, `Vite 8`, `TypeScript 6`, `Tailwind CSS v4`, `@nuxt/ui v4`, `Pinia 4`, `Vue Router 5`, `@tanstack/vue-table v8`, `Zod 4`, and `Vitest 5`, with bundled Cyrillic typography (`@fontsource-variable/inter`) and zero external runtime CDN dependencies.
+The codebase separates four responsibilities: typed domain logic with two independent status axes (`src/domain/`), dataset normalization and Zod validation (`src/data/`), an async repository abstraction (`src/services/orderRepository.ts`), and thin reactive views (`src/stores/`, `src/pages/`, `src/components/`). The application builds as a self-contained static SPA on `Vue 3.5`, `Vite 8`, `TypeScript 6`, `Tailwind CSS v4`, `@nuxt/ui v4`, `Pinia 4`, `Vue Router 5`, `@tanstack/vue-table v8`, `Zod 4`, and `Vitest 5`, with bundled Cyrillic typography (`@fontsource-variable/manrope`, `@fontsource-variable/golos-text`, `@fontsource-variable/jetbrains-mono`) and zero external runtime CDN dependencies.
 
 ## Architectural Summary
 
@@ -29,7 +29,7 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 4. **Working PDF Invoice & Self-Contained Static Assets:**
    - Static sample dataset (`src/data/seedOrder.json`, validated through `Zod` via `src/data/datasetAdapter.ts`) and sample invoice PDF (`public/documents/invoice-demo.pdf`, clearly marked as fictional/non-payable).
    - Dedicated working download action (`download="invoice-demo.pdf"`), inline open-in-new-tab preview, and clean `@media print` order summary view.
-   - Local `@fontsource-variable/inter` typography, FOUC-free dark mode (`<head>` script with `try/catch`), `overflow-x-clip` + `min-w-0`, `tabular-nums`, and >= 44px mobile touch targets.
+   - Local Cyrillic variable typography (`Manrope`, `Golos Text`, `JetBrains Mono`), bilingual `RU / EN` interface toggle, FOUC-free Light / Dark / Auto theme mode (`<head>` script with `try/catch`), `overflow-x-clip` + `min-w-0`, `tabular-nums`, and >= 44px mobile touch targets.
 
 ## Configuration Parameters
 
@@ -50,7 +50,7 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 
 ## Stages
 
-- [ ] Stage 1A: Scaffold, Toolchain, Tailwind v4, `@nuxt/ui v4`, and Build Pipeline (5 tasks)
+- [x] Stage 1A: Scaffold, Toolchain, Tailwind v4, `@nuxt/ui v4`, and Build Pipeline (5 tasks)
 - [ ] Stage 1B: Domain Model, Two-Axis Status Machine, Dataset Adapter, Seed Data, and OrderRepository (5 tasks)
 - [ ] Stage 2: Cabinet Shell, Request `#853933` Header, Two-Axis Status Visualization, Scenario Switcher, and PDF Download (5 tasks)
 - [ ] Stage 3: Line Items Table & Mobile Cards, Client-to-Supplier Mapping, Pending Item, Preliminary Total, and Shipping Filters (5 tasks)
@@ -72,7 +72,7 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, `tests/smoke/app.spec.ts` — test environment setup and mount smoke test
 
 **Tasks:**
-- [x] Configure `package.json` (with compatible pins `typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`, `@vue/devtools-api ^8.2.1`, `@iconify-json/lucide`, `@fontsource-variable/inter`), `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json`, and `eslint.config.ts`
+- [x] Configure `package.json` (with compatible pins `typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`, `@vue/devtools-api ^8.2.1`, `@iconify-json/lucide`, `@fontsource-variable/manrope`, `@fontsource-variable/golos-text`, `@fontsource-variable/jetbrains-mono`), `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json`, and `eslint.config.ts`
 - [x] Create `index.html` (blocking dark-mode script with `try/catch`, `lang="ru"`, zero external font CDNs), `public/logo.svg`, and `src/assets/css/main.css` with bundled font and Tailwind v4 semantic tokens
 - [x] Implement `src/main.ts`, `src/App.vue` (`<UApp>`), and initial placeholder route `src/pages/index.vue` with configurable hash/history routing
 - [x] Install dependencies, create `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, and `tests/smoke/app.spec.ts`

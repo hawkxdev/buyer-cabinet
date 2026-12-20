@@ -1,24 +1,71 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/golos-text";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "@nuxt/ui";
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope Variable", "Golos Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Golos Text Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+:root {
+  --ui-bg: #ffffff;
+  --ui-bg-muted: #f5f4f0;
+  --ui-bg-elevated: #faf9f6;
+  --ui-bg-accented: #ebe8e0;
+  --ui-border: #e4e0d8;
+  --ui-border-muted: #ece9e2;
+  --ui-border-accented: #d2ccc0;
+}
+
+.dark {
+  --ui-bg: #171a1f;
+  --ui-bg-muted: #101216;
+  --ui-bg-elevated: #1e2229;
+  --ui-bg-accented: #272c35;
+  --ui-border: #2a303a;
+  --ui-border-muted: #222730;
+  --ui-border-accented: #3b4351;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {
   :root,
   .dark {
     color-scheme: light;
+    --ui-bg: #ffffff;
+    --ui-bg-muted: #ffffff;
+    --ui-bg-elevated: #f8f7f4;
+    --ui-border: #d6d3cc;
+    --ui-text: #1c1917;
+    --ui-text-highlighted: #0c0a09;
+    --ui-text-muted: #57534e;
   }
 
   html,
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #1c1917 !important;
   }
 }
