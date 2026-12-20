@@ -1,0 +1,28 @@
+# Environment files (keep real secrets out of Git)
+.env
+.env.*
+!.env.example
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js and frontend build outputs
+node_modules/
+dist/
+build/
+coverage/
+*.log
