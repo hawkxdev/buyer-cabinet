@@ -1,4 +1,8 @@
 import { afterEach, vi } from 'vitest'
+import { addCollection } from '@iconify/vue'
+import { icons as lucideIcons } from '@iconify-json/lucide'
+
+addCollection(lucideIcons)
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

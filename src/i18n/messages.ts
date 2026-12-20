@@ -26,8 +26,10 @@ export interface ScenarioPresetCopy {
 export interface MessageSchema {
   app: {
     title: string
+    documentTitle: string
     brandSubtitle: string
     skipToContent: string
+    footerNote: string
   }
   nav: {
     request: string
@@ -58,12 +60,27 @@ export interface MessageSchema {
   hero: {
     requestBadge: string
     requestTitlePrefix: string
+    copyNumberAction: string
+    copiedNumberToast: string
     createdAt: string
     updatedAt: string
     currencyLabel: string
     payerLabel: string
+    innPrefix: string
     matchedProgressLabel: string
     matchedProgressTemplate: string
+    preliminaryTagTemplate: string
+    finalTagTemplate: string
+    pendingPricingTag: string
+    pendingItemsSubtext: string
+    allMatchedSubtext: string
+    initialSourcingSubtext: string
+    shippingTwoWavesValue: string
+    shippingTwoWavesSubtext: string
+    shippingFastOnlyValue: string
+    shippingStandardOnlyValue: string
+    shippingPendingValue: string
+    shippingPendingSubtext: string
     openDocuments: string
     openRequisites: string
   }
@@ -124,10 +141,13 @@ export interface MessageSchema {
   paymentCard: {
     title: string
     invoiceNumberLabel: string
+    fileLabel: string
     noInvoiceYet: string
     preliminaryTotalLabel: string
     finalTotalLabel: string
+    pendingTotalLabel: string
     preliminaryCaveat: string
+    preliminaryItemNote: string
     downloadPdf: string
     openPdf: string
     printSummary: string
@@ -230,8 +250,10 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
   ru: {
     app: {
       title: 'Кабинет покупателя',
+      documentTitle: 'Кабинет покупателя — Заявка №{number}',
       brandSubtitle: 'Портал заявок B2B',
-      skipToContent: 'Перейти к содержимому'
+      skipToContent: 'Перейти к содержимому',
+      footerNote: 'Демо-прототип кабинета покупателя · Учебные данные и реквизиты'
     },
     nav: {
       request: 'Заявка',
@@ -287,14 +309,29 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       }
     },
     hero: {
-      requestBadge: 'Активная заявка',
+      requestBadge: 'Заявка на поставку',
       requestTitlePrefix: 'Заявка №',
+      copyNumberAction: 'Скопировать номер заявки',
+      copiedNumberToast: 'Номер заявки №{number} скопирован',
       createdAt: 'Создана',
       updatedAt: 'Обновлена',
       currencyLabel: 'Валюта',
       payerLabel: 'Плательщик',
+      innPrefix: 'ИНН',
       matchedProgressLabel: 'Подбор позиций',
       matchedProgressTemplate: '{matched} из {total} подобрано',
+      preliminaryTagTemplate: 'Предварительно · {matched} из {total}',
+      finalTagTemplate: 'Итого · {matched} из {total}',
+      pendingPricingTag: 'Уточняется по позициям',
+      pendingItemsSubtext: '{pending} позиция ожидает подбора',
+      allMatchedSubtext: 'Все позиции подобраны',
+      initialSourcingSubtext: 'Идёт первичный подбор',
+      shippingTwoWavesValue: '2 волны: 2–3 и 5–7 раб. дн.',
+      shippingTwoWavesSubtext: '{fast} поз. (2–3 дн.) · {standard} поз. (5–7 дн.)',
+      shippingFastOnlyValue: '2–3 раб. дня',
+      shippingStandardOnlyValue: '5–7 раб. дней',
+      shippingPendingValue: 'Уточняется',
+      shippingPendingSubtext: 'Сроки определятся после подбора',
       openDocuments: 'Все документы',
       openRequisites: 'Реквизиты плательщика'
     },
@@ -430,11 +467,14 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
     paymentCard: {
       title: 'Оплата и счёт',
       invoiceNumberLabel: 'Номер счёта',
+      fileLabel: 'Файл',
       noInvoiceYet: 'Счёт ещё не выставлен',
       preliminaryTotalLabel: 'Предварительная сумма',
       finalTotalLabel: 'Итоговая сумма',
+      pendingTotalLabel: 'Уточняется',
       preliminaryCaveat:
-        'Сумма рассчитана по {matched} из {total} позиций и изменится после подбора позиции №10.',
+        'Сумма рассчитана по {matched} из {total} позиций и обновится после оценки позиции №10.',
+      preliminaryItemNote: 'Ожидает подбора: Тройник DN160/110 45°, 4 шт.',
       downloadPdf: 'Скачать счёт (PDF)',
       openPdf: 'Открыть PDF',
       printSummary: 'Версия для печати',
@@ -538,8 +578,10 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
   en: {
     app: {
       title: 'Buyer Cabinet',
+      documentTitle: 'Buyer Cabinet — Request #{number}',
       brandSubtitle: 'B2B Order Portal',
-      skipToContent: 'Skip to content'
+      skipToContent: 'Skip to content',
+      footerNote: 'Buyer Cabinet prototype · Fictional sample data and billing details'
     },
     nav: {
       request: 'Request',
@@ -595,14 +637,29 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       }
     },
     hero: {
-      requestBadge: 'Active request',
+      requestBadge: 'Supply Request',
       requestTitlePrefix: 'Request #',
+      copyNumberAction: 'Copy request number',
+      copiedNumberToast: 'Copied request #{number}',
       createdAt: 'Created',
       updatedAt: 'Updated',
       currencyLabel: 'Currency',
       payerLabel: 'Payer',
+      innPrefix: 'INN',
       matchedProgressLabel: 'Item matching',
       matchedProgressTemplate: '{matched} of {total} matched',
+      preliminaryTagTemplate: 'Preliminary · {matched} of {total}',
+      finalTagTemplate: 'Final · {matched} of {total}',
+      pendingPricingTag: 'Pricing pending',
+      pendingItemsSubtext: '{pending} item pending sourcing',
+      allMatchedSubtext: 'All items matched',
+      initialSourcingSubtext: 'Initial sourcing underway',
+      shippingTwoWavesValue: '2 waves: 2–3 & 5–7 bus. days',
+      shippingTwoWavesSubtext: '{fast} items (2–3 d.) · {standard} items (5–7 d.)',
+      shippingFastOnlyValue: '2–3 bus. days',
+      shippingStandardOnlyValue: '5–7 bus. days',
+      shippingPendingValue: 'Pending',
+      shippingPendingSubtext: 'Lead times confirmed after matching',
       openDocuments: 'All documents',
       openRequisites: 'Billing details'
     },
@@ -738,11 +795,14 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
     paymentCard: {
       title: 'Payment & Invoice',
       invoiceNumberLabel: 'Invoice number',
+      fileLabel: 'File',
       noInvoiceYet: 'Not invoiced yet',
       preliminaryTotalLabel: 'Preliminary total',
       finalTotalLabel: 'Final total',
+      pendingTotalLabel: 'Pending',
       preliminaryCaveat:
         'Calculated for {matched} of {total} items; total will update once item #10 is priced.',
+      preliminaryItemNote: 'Pending sourcing: Reducer Tee DN160/110 45°, 4 pcs.',
       downloadPdf: 'Download invoice (PDF)',
       openPdf: 'Open PDF',
       printSummary: 'Print summary',

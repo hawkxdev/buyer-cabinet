@@ -118,11 +118,11 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: `tests/components/orderOverview.spec.ts` — tests for direct load of `№853933`, scenario switching across all 5 states, decoupled processing/payment badges, and PDF download link resolution
 
 **Tasks:**
-- [ ] Implement `useOrderStore` and `useUiStore` connected to `OrderRepository` with `storeToRefs`-safe reactive getters
-- [ ] Build `default.vue` and `CabinetHeader.vue` (compact fixed top bar keeping 3 primary destinations visible on desktop and mobile with >= 44px touch targets, theme switcher, and `overflow-x-clip` / `min-w-0`)
-- [ ] Implement `ScenarioSwitcherBar.vue` allowing one-click switching between the 5 lifecycle/payment scenarios plus modal-confirmed reset (`UModal`, no `window.confirm()`)
-- [ ] Implement `OrderHeroCard.vue`, `OrderLifecycleSection.vue` (horizontal `UStepper` with `aria-current="step"`, vertical `UTimeline`, clear "what happens next" / action-required banner), and `PaymentAndInvoiceCard.vue` (separate payment badge, preliminary/final total, working `invoice-demo.pdf` download + open preview)
-- [ ] Add component tests verifying all 5 scenarios, decoupled processing vs payment states, PDF asset href generation, and inspect rendered desktop/mobile views
+- [x] Implement `useOrderStore` and `useUiStore` connected to `OrderRepository` with `storeToRefs`-safe reactive getters
+- [x] Build `default.vue` and `CabinetHeader.vue` (compact fixed top bar keeping 3 primary destinations visible on desktop and mobile with >= 44px touch targets, theme switcher, and `overflow-x-clip` / `min-w-0`)
+- [x] Implement `ScenarioSwitcherBar.vue` allowing one-click switching between the 5 lifecycle/payment scenarios plus modal-confirmed reset (`UModal`, no `window.confirm()`)
+- [x] Implement `OrderHeroCard.vue`, `OrderLifecycleSection.vue` (horizontal `UStepper` with `aria-current="step"`, vertical `UTimeline`, clear "what happens next" / action-required banner), and `PaymentAndInvoiceCard.vue` (separate payment badge, preliminary/final total, working `invoice-demo.pdf` download + open preview)
+- [x] Add component tests verifying all 5 scenarios, decoupled processing vs payment states, PDF asset href generation, and inspect rendered desktop/mobile views
 
 **Verification:**
 - *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass.
