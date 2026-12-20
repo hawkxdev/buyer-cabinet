@@ -58,6 +58,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
         items: base.items.map(buildPendingItem),
         processingNote:
           'Заявка принята в обработку. Менеджер сопоставляет все 10 позиций с предложениями поставщиков.',
+        processingNoteEn:
+          'Request received. The account manager is matching all 10 requested items against supplier offers.',
         timeline: [
           base.timeline[0]
         ],
@@ -68,7 +70,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
             authorNameRu: 'Анна Соколова, менеджер заказа',
             authorNameEn: 'Anna Sokolova, Account Manager',
             createdAt: '2026-12-18T09:20:00+03:00',
-            body: 'Заявка получена. Подбираем аналоги и проверяем остатки на складе по всем 10 позициям; счёт выставим после первичной сверки.'
+            body: 'Заявка получена. Подбираем аналоги и проверяем остатки на складе по всем 10 позициям; счёт выставим после первичной сверки.',
+            bodyEn: 'Request logged. We are sourcing equivalents and verifying stock for all 10 items; the invoice will be issued after initial verification.'
           }
         ]
       })
@@ -89,6 +92,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
         items: allMatchedItems,
         processingNote:
           'Все 10 позиций подобраны. Итоговое коммерческое предложение и счёт DEMO-853933 на 137 586,00 ₽ готовы к оплате.',
+        processingNoteEn:
+          'All 10 items are matched. The final quote and invoice DEMO-853933 for 137,586.00 RUB are ready for payment.',
         timeline: [
           ...base.timeline,
           {
@@ -111,7 +116,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
             authorNameRu: 'Анна Соколова, менеджер заказа',
             authorNameEn: 'Anna Sokolova, Account Manager',
             createdAt: '2026-12-19T17:12:00+03:00',
-            body: 'Позиция №10 подтверждена на срок 5–7 рабочих дней после оплаты. Итоговый счёт DEMO-853933 на 137 586,00 ₽ можно оплачивать.'
+            body: 'Позиция №10 подтверждена на срок 5–7 рабочих дней после оплаты. Итоговый счёт DEMO-853933 на 137 586,00 ₽ можно оплачивать.',
+            bodyEn: 'Item #10 is confirmed for 5–7 business days after payment. Final invoice DEMO-853933 for 137,586.00 RUB is ready to pay.'
           }
         ]
       })
@@ -129,6 +135,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
         items: allMatchedItems,
         processingNote:
           'Счёт оплачен. Волна 1 (7 позиций, 2–3 раб. дня) передана в доставку, волна 2 (3 позиции, 5–7 раб. дней) комплектуется.',
+        processingNoteEn:
+          'Invoice paid. Wave 1 (7 items, 2–3 business days) is handed to carrier; Wave 2 (3 items, 5–7 business days) is being assembled.',
         timeline: [
           ...base.timeline,
           {
@@ -171,7 +179,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
             authorNameRu: 'Анна Соколова, менеджер заказа',
             authorNameEn: 'Anna Sokolova, Account Manager',
             createdAt: '2026-12-20T11:35:00+03:00',
-            body: 'Оплату получили, спасибо! Первую партию из 7 позиций отгрузили, остальные 3 позиции DN160/клапан готовим ко второй волне.'
+            body: 'Оплату получили, спасибо! Первую партию из 7 позиций отгрузили, остальные 3 позиции DN160/клапан готовим ко второй волне.',
+            bodyEn: 'Payment received, thank you! Wave 1 (7 items) has been dispatched; the remaining 3 items (DN160 & check valve) are being prepared for Wave 2.'
           }
         ]
       })
@@ -189,6 +198,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
         items: allMatchedItems,
         processingNote:
           'Заявка полностью выполнена и оплачена. Все 10 позиций доставлены покупателю.',
+        processingNoteEn:
+          'Request completed and paid in full. All 10 items have been delivered to the buyer.',
         timeline: [
           ...base.timeline,
           {
@@ -229,7 +240,8 @@ export function buildScenarioOrder(scenarioId: ScenarioId): OrderRequest {
             authorNameRu: 'Анна Соколова, менеджер заказа',
             authorNameEn: 'Anna Sokolova, Account Manager',
             createdAt: '2026-12-25T16:05:00+03:00',
-            body: 'Обе партии доставлены, закрывающие документы переданы. Благодарим за заказ!'
+            body: 'Обе партии доставлены, закрывающие документы переданы. Благодарим за заказ!',
+            bodyEn: 'Both shipment waves have been delivered and closing documents handed over. Thank you for your order!'
           }
         ]
       })

@@ -149,7 +149,8 @@ export const payerInfoSchema: z.ZodType<PayerInfo> = z.object({
   address: z.string().trim().min(1),
   email: z.string().trim().min(1),
   isFictional: z.boolean(),
-  note: z.string().trim().min(1)
+  note: z.string().trim().min(1),
+  noteEn: z.string().trim().min(1).optional()
 })
 
 export const invoiceInfoSchema: z.ZodType<InvoiceInfo> = z.object({
@@ -157,7 +158,8 @@ export const invoiceInfoSchema: z.ZodType<InvoiceInfo> = z.object({
   filename: z.string().trim().min(1),
   url: z.string().trim().min(1),
   isTraining: z.boolean(),
-  note: z.string().trim().min(1)
+  note: z.string().trim().min(1),
+  noteEn: z.string().trim().min(1).optional()
 })
 
 export const statusEventSchema: z.ZodType<StatusEvent> = z.object({
@@ -177,7 +179,8 @@ export const orderCommentSchema: z.ZodType<OrderComment> = z.object({
   authorNameRu: z.string().trim().min(1),
   authorNameEn: z.string().trim().min(1),
   createdAt: z.string().trim().min(1),
-  body: z.string().trim().min(1)
+  body: z.string().trim().min(1),
+  bodyEn: z.string().trim().min(1).optional()
 })
 
 export const orderRequestSchema: z.ZodType<OrderRequest> = z
@@ -195,6 +198,7 @@ export const orderRequestSchema: z.ZodType<OrderRequest> = z
     invoice: invoiceInfoSchema.nullable(),
     items: z.array(orderItemSchema).min(1),
     processingNote: z.string().trim().min(1),
+    processingNoteEn: z.string().trim().min(1).optional(),
     timeline: z.array(statusEventSchema),
     comments: z.array(orderCommentSchema)
   })

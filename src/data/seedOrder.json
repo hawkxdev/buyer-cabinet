@@ -15,14 +15,16 @@
     "address": "Учебный адрес, дом 0",
     "email": "buyer@example.com",
     "isFictional": true,
-    "note": "Вымышленные учебные реквизиты. Не для реальных платежей."
+    "note": "Вымышленные учебные реквизиты. Не для реальных платежей.",
+    "noteEn": "Fictional sample billing details. Not for real payments."
   },
   "invoice": {
     "number": "DEMO-853933",
     "filename": "invoice-demo.pdf",
     "url": "documents/invoice-demo.pdf",
     "isTraining": true,
-    "note": "Учебный счёт. Не для реальных платежей."
+    "note": "Учебный счёт. Не для реальных платежей.",
+    "noteEn": "Sample invoice. Not for real payments."
   },
   "items": [
     {
@@ -147,6 +149,7 @@
     }
   ],
   "processingNote": "Девять из десяти позиций подобраны. По позиции №10 («Тройник DN160/110 45°», 4 шт.) уточняются наличие, цена и срок отгрузки.",
+  "processingNoteEn": "Nine of ten line items are matched. Availability, price, and lead time for item #10 (Reducer Tee DN160/110 45°, 4 pcs) are being confirmed.",
   "timeline": [
     {
       "id": "evt-received",
@@ -186,7 +189,8 @@
       "authorNameRu": "Анна Соколова, менеджер заказа",
       "authorNameEn": "Anna Sokolova, Account Manager",
       "createdAt": "2026-12-19T14:45:00+03:00",
-      "body": "Позиции №1–7 готовы к отгрузке через 2–3 рабочих дня после оплаты, позиции №8–9 (DN160 и обратный клапан) — через 5–7 рабочих дней. По позиции №10 («Тройник DN160/110 45°», 4 шт.) ждём подтверждение цены и остатка от поставщика."
+      "body": "Позиции №1–7 готовы к отгрузке через 2–3 рабочих дня после оплаты, позиции №8–9 (DN160 и обратный клапан) — через 5–7 рабочих дней. По позиции №10 («Тройник DN160/110 45°», 4 шт.) ждём подтверждение цены и остатка от поставщика.",
+      "bodyEn": "Items #1–7 ship in 2–3 business days after payment; items #8–9 (DN160 pipe and check valve) ship in 5–7 business days. For item #10 (Reducer Tee DN160/110 45°, 4 pcs) we are awaiting supplier stock and price confirmation."
     }
   ]
 }

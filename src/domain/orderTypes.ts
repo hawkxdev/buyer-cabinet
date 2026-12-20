@@ -57,6 +57,7 @@ export interface PayerInfo {
   email: string
   isFictional: boolean
   note: string
+  noteEn?: string
 }
 
 export interface InvoiceInfo {
@@ -65,6 +66,7 @@ export interface InvoiceInfo {
   url: string
   isTraining: boolean
   note: string
+  noteEn?: string
 }
 
 export interface StatusEvent {
@@ -85,6 +87,7 @@ export interface OrderComment {
   authorNameEn: string
   createdAt: string
   body: string
+  bodyEn?: string
 }
 
 export interface OrderRequest {
@@ -101,6 +104,7 @@ export interface OrderRequest {
   invoice: InvoiceInfo | null
   items: OrderItem[]
   processingNote: string
+  processingNoteEn?: string
   timeline: StatusEvent[]
   comments: OrderComment[]
 }
