@@ -141,11 +141,11 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: `tests/components/positionsSection.spec.ts` — tests for client/supplier linkage, pending item #10 rendering without `0 ₽`, filter persistence, empty states, and desktop/mobile parity
 
 **Tasks:**
-- [ ] Implement `PositionsToolbar.vue` with search, item-status tabs, and shipping-wave filter (`2-3` vs `5-7 рабочих дней`), persisted in URL query and `sessionStorage`
-- [ ] Implement `PositionsDesktopTable.vue` (`@tanstack/vue-table`) showing clear client-request-to-supplier-offer pairing, SKU badge, quantity/unit, `tabular-nums` price/subtotal, shipping ETA, and calm non-error treatment of item #10 (`Ожидает подбора`, `Цена уточняется`)
-- [ ] Implement `PositionsMobileCards.vue` consuming the exact same filtered items selector so long product titles wrap cleanly on `390px` viewports without horizontal overflow
-- [ ] Implement `OrderSummaryFooter.vue` presenting `131 786,00 ₽` as a preliminary sum for 9 of 10 positions with an explicit notice about pending item #10 and shipping-wave breakdown
-- [ ] Write and run component tests verifying pending item #10 never displays `0 ₽`, accurate `131 786` formatting, predicate-based empty states, and strict desktop/mobile parity
+- [x] Implement `PositionsToolbar.vue` with search, item-status tabs, and shipping-wave filter (`2-3` vs `5-7 рабочих дней`), persisted in URL query and `sessionStorage`
+- [x] Implement `PositionsDesktopTable.vue` (`@tanstack/vue-table`) showing clear client-request-to-supplier-offer pairing, SKU badge, quantity/unit, `tabular-nums` price/subtotal, shipping ETA, and calm non-error treatment of item #10 (`Ожидает подбора`, `Цена уточняется`)
+- [x] Implement `PositionsMobileCards.vue` consuming the exact same filtered items selector so long product titles wrap cleanly on `390px` viewports without horizontal overflow
+- [x] Implement `OrderSummaryFooter.vue` presenting `131 786,00 ₽` as a preliminary sum for 9 of 10 positions with an explicit notice about pending item #10 and shipping-wave breakdown
+- [x] Write and run component tests verifying pending item #10 never displays `0 ₽`, accurate `131 786` formatting, predicate-based empty states, and strict desktop/mobile parity
 
 **Verification:**
 - *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass; desktop/mobile parity test green.

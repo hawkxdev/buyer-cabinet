@@ -162,7 +162,10 @@ export interface MessageSchema {
   positions: {
     sectionTitle: string
     sectionSubtitle: string
+    matchedRatioBadge: string
+    searchLabel: string
     searchPlaceholder: string
+    clearSearch: string
     statusFilterLabel: string
     filterAll: string
     filterMatched: string
@@ -171,7 +174,10 @@ export interface MessageSchema {
     waveAll: string
     waveFast: string
     waveStandard: string
+    waveFastShort: string
+    waveStandardShort: string
     wavePending: string
+    resultsCount: string
     columns: {
       index: string
       itemMapping: string
@@ -179,6 +185,7 @@ export interface MessageSchema {
       quantity: string
       unitPrice: string
       lineTotal: string
+      priceAndTotal: string
       shippingEta: string
       status: string
     }
@@ -187,8 +194,16 @@ export interface MessageSchema {
     skuLabel: string
     matchedBadge: string
     pendingBadge: string
+    pendingPrice: string
+    pendingEta: string
     pendingPriceAndEta: string
     pendingSupplierPlaceholder: string
+    matchedSummary: string
+    pendingSummaryOne: string
+    pendingSummaryFew: string
+    pendingSummaryMany: string
+    waveBreakdownFast: string
+    waveBreakdownStandard: string
     preliminarySummaryTitle: string
     finalSummaryTitle: string
     preliminarySummaryCaveat: string
@@ -487,41 +502,56 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       }
     },
     positions: {
-      sectionTitle: 'Позиции заявки',
+      sectionTitle: 'Состав заявки',
       sectionSubtitle: 'Сопоставление вашего запроса с номенклатурой поставщика и сроками отгрузки',
+      matchedRatioBadge: '{matched} / {total}',
+      searchLabel: 'Поиск по позициям',
       searchPlaceholder: 'Поиск по названию, предложению поставщика или артикулу…',
+      clearSearch: 'Очистить поиск',
       statusFilterLabel: 'Статус позиции',
       filterAll: 'Все ({count})',
       filterMatched: 'Подобрано ({count})',
       filterPending: 'Ожидает подбора ({count})',
       waveFilterLabel: 'Срок отгрузки',
       waveAll: 'Все сроки',
-      waveFast: '2–3 раб. дня',
-      waveStandard: '5–7 раб. дней',
+      waveFast: '2–3 раб. дня ({count})',
+      waveStandard: '5–7 раб. дней ({count})',
+      waveFastShort: '2–3 раб. дня',
+      waveStandardShort: '5–7 раб. дней',
       wavePending: 'Уточняется',
+      resultsCount: 'Показано {shown} из {total}',
       columns: {
         index: '№',
-        itemMapping: 'Позиция (запрос → предложение)',
+        itemMapping: 'Позиция в заявке / Предложение поставщика',
         sku: 'Артикул',
         quantity: 'Кол-во',
         unitPrice: 'Цена за ед.',
         lineTotal: 'Сумма',
+        priceAndTotal: 'Цена / Сумма',
         shippingEta: 'Срок отгрузки',
         status: 'Статус'
       },
-      clientRequestLabel: 'Ваш запрос',
+      clientRequestLabel: 'Запрос:',
       supplierOfferLabel: 'Позиция поставщика',
       skuLabel: 'Артикул',
       matchedBadge: 'Подобрано',
       pendingBadge: 'Ожидает подбора',
+      pendingPrice: 'Цена уточняется',
+      pendingEta: 'Уточняется',
       pendingPriceAndEta: 'Цена и срок уточняются',
-      pendingSupplierPlaceholder: 'Вариант поставщика подбирается',
-      preliminarySummaryTitle: 'Предварительный итог по {matched} из {total} позиций',
-      finalSummaryTitle: 'Итого по {total} позициям',
+      pendingSupplierPlaceholder: 'Поставщик и аналог подбираются',
+      matchedSummary: '{matched} из {total} позиций подобраны',
+      pendingSummaryOne: '{count} позиция ожидает подбора',
+      pendingSummaryFew: '{count} позиции ожидают подбора',
+      pendingSummaryMany: '{count} позиций ожидают подбора',
+      waveBreakdownFast: 'Волна 1: {count} поз. · 2–3 раб. дня',
+      waveBreakdownStandard: 'Волна 2: {count} поз. · 5–7 раб. дней',
+      preliminarySummaryTitle: 'Предварительная сумма',
+      finalSummaryTitle: 'Итоговая сумма',
       preliminarySummaryCaveat:
-        'Позиция №10 пока не включена в расчёт. После подтверждения наличия и цены менеджер обновит итог и счёт.',
+        'Сумма {totalSum} является предварительной и обновится после расчёта позиции №10 («Тройник DN160/110 45°», 4 шт.).',
       shippingWavesSummary: 'Волны отгрузки: {fast} поз. за 2–3 раб. дня · {standard} поз. за 5–7 раб. дней',
-      emptyTitle: 'По текущим фильтрам позиции не найдены',
+      emptyTitle: 'Ничего не найдено по текущим фильтрам',
       emptyDescription: 'Попробуйте изменить поисковый запрос или сбросить фильтры статуса и срока отгрузки.',
       resetFilters: 'Сбросить фильтры'
     },
@@ -815,42 +845,57 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       }
     },
     positions: {
-      sectionTitle: 'Order Line Items',
+      sectionTitle: 'Request line items',
       sectionSubtitle: 'Requested items paired with supplier proposals and shipping windows',
+      matchedRatioBadge: '{matched} / {total}',
+      searchLabel: 'Search line items',
       searchPlaceholder: 'Search by client name, supplier item, or SKU…',
+      clearSearch: 'Clear search',
       statusFilterLabel: 'Item status',
       filterAll: 'All ({count})',
       filterMatched: 'Matched ({count})',
       filterPending: 'Pending ({count})',
       waveFilterLabel: 'Shipping wave',
-      waveAll: 'All waves',
-      waveFast: '2–3 bus. days',
-      waveStandard: '5–7 bus. days',
-      wavePending: 'Pending ETA',
+      waveAll: 'All lead times',
+      waveFast: '2–3 bus. days ({count})',
+      waveStandard: '5–7 bus. days ({count})',
+      waveFastShort: '2–3 bus. days',
+      waveStandardShort: '5–7 bus. days',
+      wavePending: 'Pending',
+      resultsCount: 'Showing {shown} of {total}',
       columns: {
         index: '#',
-        itemMapping: 'Item (request → supplier proposal)',
+        itemMapping: 'Requested item / Supplier match',
         sku: 'SKU',
         quantity: 'Qty',
         unitPrice: 'Unit price',
         lineTotal: 'Subtotal',
+        priceAndTotal: 'Price / Total',
         shippingEta: 'Shipping ETA',
         status: 'Status'
       },
-      clientRequestLabel: 'Your request',
-      supplierOfferLabel: 'Supplier item',
+      clientRequestLabel: 'Requested:',
+      supplierOfferLabel: 'Supplier match',
       skuLabel: 'SKU',
       matchedBadge: 'Matched',
       pendingBadge: 'Pending sourcing',
+      pendingPrice: 'Price pending',
+      pendingEta: 'Pending',
       pendingPriceAndEta: 'Price & ETA pending',
-      pendingSupplierPlaceholder: 'Supplier option is being sourced',
-      preliminarySummaryTitle: 'Preliminary subtotal for {matched} of {total} items',
-      finalSummaryTitle: 'Total for {total} items',
+      pendingSupplierPlaceholder: 'Matching supplier equivalent',
+      matchedSummary: '{matched} of {total} items matched',
+      pendingSummaryOne: '{count} item pending sourcing',
+      pendingSummaryFew: '{count} items pending sourcing',
+      pendingSummaryMany: '{count} items pending sourcing',
+      waveBreakdownFast: 'Wave 1: {count} items · 2–3 bus. days',
+      waveBreakdownStandard: 'Wave 2: {count} items · 5–7 bus. days',
+      preliminarySummaryTitle: 'Preliminary total',
+      finalSummaryTitle: 'Final total',
       preliminarySummaryCaveat:
-        'Item #10 is excluded from the total until availability and pricing are confirmed.',
+        'This {totalSum} total is preliminary and will update once item #10 (Reducer Tee DN160/110 45°, 4 pcs) is priced.',
       shippingWavesSummary: 'Shipping waves: {fast} items in 2–3 bus. days · {standard} items in 5–7 bus. days',
       emptyTitle: 'No items match your current filters',
-      emptyDescription: 'Try adjusting your search query or resetting the status and shipping wave filters.',
+      emptyDescription: 'Try adjusting your search query or resetting the status and lead time filters.',
       resetFilters: 'Reset filters'
     },
     documents: {
