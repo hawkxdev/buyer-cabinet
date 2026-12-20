@@ -72,11 +72,11 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, `tests/smoke/app.spec.ts` — test environment setup and mount smoke test
 
 **Tasks:**
-- [ ] Configure `package.json` (with compatible pins `typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`, `@vue/devtools-api ^8.2.1`, `@iconify-json/lucide`, `@fontsource-variable/inter`), `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json`, and `eslint.config.ts`
-- [ ] Create `index.html` (blocking dark-mode script with `try/catch`, `lang="ru"`, zero external font CDNs), `public/logo.svg`, and `src/assets/css/main.css` with bundled font and Tailwind v4 semantic tokens
-- [ ] Implement `src/main.ts`, `src/App.vue` (`<UApp>`), and initial placeholder route `src/pages/index.vue` with configurable hash/history routing
-- [ ] Install dependencies, create `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, and `tests/smoke/app.spec.ts`
-- [ ] Verify `npm run lint`, `npm run typecheck`, `npm run test:run`, and `npm run build` exit 0 and `dist/` contains zero external font CDN URLs
+- [x] Configure `package.json` (with compatible pins `typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`, `@vue/devtools-api ^8.2.1`, `@iconify-json/lucide`, `@fontsource-variable/inter`), `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json`, and `eslint.config.ts`
+- [x] Create `index.html` (blocking dark-mode script with `try/catch`, `lang="ru"`, zero external font CDNs), `public/logo.svg`, and `src/assets/css/main.css` with bundled font and Tailwind v4 semantic tokens
+- [x] Implement `src/main.ts`, `src/App.vue` (`<UApp>`), and initial placeholder route `src/pages/index.vue` with configurable hash/history routing
+- [x] Install dependencies, create `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, and `tests/smoke/app.spec.ts`
+- [x] Verify `npm run lint`, `npm run typecheck`, `npm run test:run`, and `npm run build` exit 0 and `dist/` contains zero external font CDN URLs
 
 **Verification:**
 - *Technical:* all 4 scripts pass; `dist/` contains bundled `.woff2` fonts and zero `fonts.googleapis`/`fonts.bunny` references.

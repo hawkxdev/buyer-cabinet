@@ -26,3 +26,8 @@ dist/
 build/
 coverage/
 *.log
+
+# Generated Vue/Nuxt UI/Router type declarations
+auto-imports.d.ts
+components.d.ts
+src/route-map.d.ts
