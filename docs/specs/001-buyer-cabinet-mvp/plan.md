@@ -186,10 +186,10 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: full `npm run lint && npm run typecheck && npm run test:run && npm run build` + `vite preview` + live HTTPS verification
 
 **Tasks:**
-- [ ] Implement and locally verify `scripts/deploy-pages.mjs` (clean build with `base: './'`, verifying PDF download and routes under local `vite preview`)
-- [ ] Update `README.md` and `README.ru.md` with verified commands, reproducible deployment steps, status-model explanation, proposed server architecture (storage, API, RBAC/token access, invoices), prototype limitations, and AI usage note
-- [ ] Update `AGENTS.md` and `project-guide` to reflect the implemented codebase and verified commands
-- [ ] Run complete local verification (`lint`, `typecheck`, `test:run`, `build`), secret scan, and public-content check across all outgoing files
+- [x] Implement and locally verify `scripts/deploy-pages.mjs` (clean build with `base: './'`, verifying PDF download and routes under local `vite preview`)
+- [x] Update `README.md` and `README.ru.md` with verified commands, reproducible deployment steps, status-model explanation, proposed server architecture (storage, API, RBAC/token access, invoices), prototype limitations, and AI usage note
+- [x] Update `AGENTS.md` and `project-guide` to reflect the implemented codebase and verified commands
+- [x] Run complete local verification (`lint`, `typecheck`, `test:run`, `build`), secret scan, and public-content check across all outgoing files
 - [ ] Publish repository and `gh-pages` static demo on GitHub, verify direct HTTPS access without authentication, verify working PDF download, and confirm zero console/network 404 errors
 
 **Verification:**

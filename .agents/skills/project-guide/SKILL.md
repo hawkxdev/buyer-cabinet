@@ -14,33 +14,44 @@ allowed-tools: [Read, Grep, Glob, Bash]
 
 ## Role
 
-Answer technical questions about how `buyer-cabinet` is organized, what is currently decided versus implemented, and where public specifications, architecture decisions, source code, and checks belong.
+Answer technical questions about how `buyer-cabinet` is organized, what is currently implemented, and where public specifications, architecture decisions, source code, tests, and verification scripts belong.
 
 ## Degrees of Freedom: MEDIUM
 
-## Project Boundaries and Stage Model
+## Project Boundaries and Layering
 
-`buyer-cabinet` is a standalone buyer-facing web cabinet prototype focused on order visibility, status progression, documents, and customer interactions. At the current pre-implementation stage, the repository contains the foundation and accepted architecture documents, without runnable application code yet:
+`buyer-cabinet` is a standalone buyer-facing B2B order request portal implemented on `Vue 3.5 + Vite 8 + TypeScript 6 + Tailwind CSS v4 + @nuxt/ui v4 + Pinia 4 + Vue Router 5 + @tanstack/vue-table v8 + Zod 4 + Vitest 5`.
 
-- **Implemented now:** repository structure (`src/`, `tests/`, `scripts/`, `docs/specs/`, `docs/adr/`), accepted stack and architecture decision (`docs/adr/0001-frontend-stack-and-architecture.md`), MVP implementation plan (`docs/specs/001-buyer-cabinet-mvp/plan.md`), shared public instructions (`AGENTS.md`), and ignore rules (`.gitignore`).
-- **Planned for implementation:** `Vue 3.5 + Vite 8 + TypeScript 6 + Tailwind CSS v4 + @nuxt/ui v4 + Pinia 4 + Zod 4 + Vitest 5` application code in `src/`, automated tests in `tests/`, and static deployment script in `scripts/deploy-pages.mjs`.
+Keep these four architectural areas clearly separated:
 
-Distinguish these three areas in every document and task:
+1. **Specifications and plans (`docs/specs/001-buyer-cabinet-mvp/`):** `plan.md` and `frontend-quality-bar.md` hold functional requirements, visual/a11y standards, and staged delivery status.
+2. **Architecture decisions (`docs/adr/`):** record accepted technical choices (`0001-frontend-stack-and-architecture.md`). Once accepted, do not rewrite history; supersede with a new ADR.
+3. **Layered application code (`src/`):**
+   - `src/domain/`: pure types (`orderTypes.ts`), `Zod` schemas (`schemas.ts`), integer kopeck arithmetic (`money.ts`), date formatting (`dateFormat.ts`), and two-axis status presentation (`orderStatus.ts`).
+   - `src/data/`: synthetic request fixture (`seedOrder.json`), 5 interactive scenario presets (`scenarioPresets.ts`), and `Zod`-validated adapter (`datasetAdapter.ts`).
+   - `src/services/`: async `OrderRepository` interface and `LocalStorageOrderRepository` (`orderRepository.ts`).
+   - `src/stores/`, `src/components/`, `src/pages/`, `src/i18n/`: Pinia stores, thin UI components (`layout/`, `order/`), file-based routes (`/`, `/documents`, `/requisites`, `[...path].vue`), and bilingual `RU / EN` messages.
+4. **Tests and local delivery scripts (`tests/`, `scripts/`):** unit/component tests (`tests/domain/`, `tests/services/`, `tests/components/`, `tests/i18n/`, `tests/smoke/`) and reproducible static deploy script (`scripts/deploy-pages.mjs`).
 
-1. **Specifications and plans (`docs/specs/<NNN-feature>/`):** capture functional requirements, dataset contracts, and staged implementation plans before coding.
-2. **Architecture decisions (`docs/adr/`):** record concrete technical choices (stack, layered repository boundary, static hosting) with context and trade-offs. Once accepted, do not rewrite history; supersede with a new ADR.
-3. **Product code and checks (`src/`, `tests/`, `scripts/`):** hold runnable application code, synthetic sample data, automated tests, and build/deploy scripts once Stage 1A is implemented.
+## Verified Local Checks
 
-No stack-specific install, lint, or test commands are executable yet because `package.json` is created in Stage 1A. Once implemented, record verified commands with prerequisites and working directory in `AGENTS.md` and `README.md`, then update this guide to cover actual component boundaries and test entrypoints.
+Run from repository root (`npm ci` first if `node_modules/` is absent):
+
+- `npm run lint`
+- `npm run typecheck`
+- `npm run test:run`
+- `npm run build`
+- `npm run preview`
+- `npm run deploy:pages:dry`
 
 ## Project Knowledge
 
-Read [the knowledge index](references/kb-index.md) for the public files that own these rules, accepted ADRs, and implementation plans.
+Read [the knowledge index](references/kb-index.md) for the public files that own these rules, accepted ADRs, specifications, and entrypoints.
 
 ## Knowledge Upkeep
 
-When specifications, ADRs, stack configuration, or `AGENTS.md` change, compare this guide and `references/kb-index.md` against the actual files even if the guide has no diff. Keep concrete technical distinctions and reading cues here; link back to public owners instead of duplicating full specifications or instructions.
+When specifications, ADRs, `package.json` scripts, `src/` module boundaries, or `AGENTS.md` change, compare this guide and `references/kb-index.md` against the actual files even if the guide has no diff. Link back to public owners instead of duplicating full specifications or instructions.
 
 ## Harness Enhancements
 
-Use available file-reading and search tools to inspect repository files directly. If a planned directory (`src/`, `tests/`, `scripts/`) is empty, treat it as unpopulated rather than inferring missing configuration.
+Use available file-reading and search tools to inspect repository files directly and confirm exact paths, exports, and scripts before reporting them.

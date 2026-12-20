@@ -10,7 +10,9 @@
     "typecheck": "vue-tsc -p ./tsconfig.app.json --noEmit",
     "lint": "eslint .",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "deploy:pages": "node scripts/deploy-pages.mjs",
+    "deploy:pages:dry": "node scripts/deploy-pages.mjs --dry-run"
   },
   "dependencies": {
     "@fontsource-variable/golos-text": "^5.3.1",
