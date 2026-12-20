@@ -72,7 +72,7 @@ const invoiceStateColor = computed(() => {
       />
     </div>
 
-    <div class="mt-4 rounded-lg border border-default bg-elevated/60 p-4">
+    <div class="mt-4 border-t border-default pt-4">
       <p class="text-xs font-medium text-muted">
         {{ totalLabel }}
       </p>
@@ -85,7 +85,7 @@ const invoiceStateColor = computed(() => {
 
       <div
         v-if="totals.isPreliminary && totals.matchedCount > 0"
-        class="mt-3 rounded-md border border-warning/30 bg-warning/10 p-3 text-xs leading-relaxed text-default"
+        class="mt-3 rounded-r-md border-l-2 border-warning bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-default"
         data-testid="payment-preliminary-caveat"
       >
         <p class="font-medium text-highlighted">
@@ -102,7 +102,7 @@ const invoiceStateColor = computed(() => {
       </div>
     </div>
 
-    <div class="mt-4 space-y-2 rounded-lg border border-default p-4">
+    <div class="mt-4 space-y-2 border-t border-default pt-4">
       <template v-if="request.invoice">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs text-muted">
@@ -152,7 +152,7 @@ const invoiceStateColor = computed(() => {
       </template>
     </div>
 
-    <div class="mt-5 space-y-2.5">
+    <div class="mt-4 space-y-2.5 border-t border-default pt-4">
       <UButton
         v-if="request.invoice && invoiceUrl"
         color="primary"

@@ -111,6 +111,18 @@ const shippingSummary = computed(() => {
     subtext: messages.value.hero.shippingPendingSubtext
   }
 })
+const calloutIconClass = computed(() => {
+  switch (statusPresentation.value.actionCallout.tone) {
+    case 'warning':
+      return 'text-warning'
+    case 'success':
+      return 'text-success'
+    case 'info':
+      return 'text-info'
+    default:
+      return 'text-muted'
+  }
+})
 </script>
 
 <template>
@@ -124,18 +136,20 @@ const shippingSummary = computed(() => {
           <span class="text-xs font-semibold tracking-wider text-muted uppercase">
             {{ messages.hero.requestBadge }}
           </span>
-          <span class="rounded-md border border-default bg-elevated px-2 py-0.5 font-mono text-xs font-medium text-highlighted tabular-nums">
-            #{{ request.number }}
+          <span class="inline-flex shrink-0 items-center gap-1">
+            <span class="rounded-md border border-default bg-elevated px-2 py-0.5 font-mono text-xs font-medium text-highlighted tabular-nums">
+              #{{ request.number }}
+            </span>
+            <UButton
+              color="neutral"
+              variant="ghost"
+              size="xs"
+              :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+              :aria-label="messages.hero.copyNumberAction"
+              class="min-h-11 min-w-11 sm:min-h-8 sm:min-w-8"
+              @click="copyRequestNumber"
+            />
           </span>
-          <UButton
-            color="neutral"
-            variant="ghost"
-            size="xs"
-            :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-            :aria-label="messages.hero.copyNumberAction"
-            class="min-h-11 min-w-11 sm:min-h-8 sm:min-w-8"
-            @click="copyRequestNumber"
-          />
         </div>
 
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
@@ -234,6 +248,7 @@ const shippingSummary = computed(() => {
         variant="subtle"
         :icon="statusPresentation.actionCallout.icon"
         :title="statusPresentation.actionCallout.title"
+        :ui="{ title: 'text-highlighted font-semibold', description: 'text-default', icon: calloutIconClass }"
         data-testid="action-callout"
       >
         <template #description>

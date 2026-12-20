@@ -18,6 +18,7 @@ export default defineConfig({
       ui: {
         colors: {
           primary: 'teal',
+          warning: 'amber',
           neutral: 'stone'
         }
       }

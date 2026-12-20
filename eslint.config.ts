@@ -31,6 +31,7 @@ export default ts.config(
     entryPoint: 'src/assets/css/main.css',
     colors: {
       primary: 'teal',
+      warning: 'amber',
       neutral: 'stone'
     },
     rules: {

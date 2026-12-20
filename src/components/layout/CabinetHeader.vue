@@ -100,7 +100,7 @@ function isRouteActive(to: string): boolean {
             :key="item.to"
             :to="item.to"
             :aria-current="isRouteActive(item.to) ? 'page' : undefined"
-            class="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-3"
             :class="
               isRouteActive(item.to)
                 ? 'bg-primary/10 text-primary'
@@ -152,10 +152,10 @@ function isRouteActive(to: string): boolean {
               class="min-h-11 min-w-11 justify-center px-2.5 sm:min-h-9 sm:min-w-0"
               data-testid="theme-menu-trigger"
             >
-              <span class="hidden sm:inline">{{ activeThemeLabel }}</span>
+              <span class="hidden lg:inline">{{ activeThemeLabel }}</span>
               <UIcon
                 name="i-lucide-chevron-down"
-                class="hidden size-3.5 text-muted sm:inline-block"
+                class="hidden size-3.5 text-muted lg:inline-block"
                 aria-hidden="true"
               />
             </UButton>
@@ -172,7 +172,7 @@ function isRouteActive(to: string): boolean {
           :key="item.to"
           :to="item.to"
           :aria-current="isRouteActive(item.to) ? 'page' : undefined"
-          class="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-center text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-center text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           :class="
             isRouteActive(item.to)
               ? 'bg-primary/10 text-primary'
@@ -181,7 +181,7 @@ function isRouteActive(to: string): boolean {
         >
           <UIcon
             :name="item.icon"
-            class="size-3.5 shrink-0"
+            class="hidden size-3.5 shrink-0 min-[360px]:inline-block"
             aria-hidden="true"
           />
           <span class="truncate">{{ item.label }}</span>

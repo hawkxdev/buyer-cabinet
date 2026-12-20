@@ -282,27 +282,27 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       resetCancel: 'Отмена',
       items: {
         received_no_invoice: {
-          label: 'Получена (0/10), без счёта',
+          label: 'Получена (0/10)',
           shortLabel: '0/10 • Без счёта',
           description: 'Заявка принята в работу, менеджер приступает к подбору позиций.'
         },
         matching_unpaid: {
-          label: 'Подбор (9/10), счёт не оплачен',
+          label: 'Подбор (9/10) · база',
           shortLabel: '9/10 • Подбор',
           description: 'Девять позиций подобраны, позиция №10 ожидает уточнения.'
         },
         offer_ready_unpaid: {
-          label: 'Предложение готово (10/10), к оплате',
+          label: 'Счёт готов (10/10)',
           shortLabel: '10/10 • К оплате',
           description: 'Все 10 позиций подобраны, итоговый счёт готов к оплате.'
         },
         paid_shipping_prep: {
-          label: 'Оплачен (10/10), отгрузка по волнам',
+          label: 'Оплачено (10/10)',
           shortLabel: '10/10 • Отгрузка',
           description: 'Оплата получена, позиции переданы в сборку и доставку.'
         },
         completed_paid: {
-          label: 'Выполнена и оплачена (10/10)',
+          label: 'Выполнена (10/10)',
           shortLabel: '10/10 • Выполнена',
           description: 'Заказ полностью доставлен и закрыт документами.'
         }
