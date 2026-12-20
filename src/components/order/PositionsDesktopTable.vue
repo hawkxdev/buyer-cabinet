@@ -261,7 +261,7 @@ const columns = computed<TableColumn<OrderItem>[]>(() => {
         separator: 'hidden',
         th: 'py-3 text-xs font-semibold tracking-wider text-muted uppercase',
         tbody: 'divide-none [&>tr]:last:[&>td]:border-b-0',
-        td: 'border-b border-default align-top py-4 whitespace-normal',
+        td: 'border-b border-default align-top py-3 whitespace-normal',
         empty: 'py-10 px-6 text-center'
       }"
     >

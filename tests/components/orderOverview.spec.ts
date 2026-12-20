@@ -183,7 +183,7 @@ describe('Order overview & cabinet shell (Stage 2)', () => {
       await flushPromises()
       expect(wrapper.get('[data-testid="processing-status-badge"]').text()).toContain('Выполнена')
 
-      await wrapper.get('[data-testid="reset-demo-trigger"]').trigger('click')
+      await wrapper.get('[data-testid="reset-view-trigger"]').trigger('click')
 
       let confirmBtn: HTMLElement | null = null
       await vi.waitFor(() => {

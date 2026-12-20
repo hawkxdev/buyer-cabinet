@@ -309,7 +309,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
           description: 'Заявка принята в работу, менеджер приступает к подбору позиций.'
         },
         matching_unpaid: {
-          label: 'Подбор (9/10) · база',
+          label: 'Подбор (9/10)',
           shortLabel: '9/10 • Подбор',
           description: 'Девять позиций подобраны, позиция №10 ожидает уточнения.'
         },
@@ -358,7 +358,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       openRequisites: 'Реквизиты плательщика'
     },
     statuses: {
-      processingAxisLabel: 'Статус заявки',
+      processingAxisLabel: 'Обработка заказа',
       paymentAxisLabel: 'Статус оплаты',
       processing: {
         received: {
@@ -655,27 +655,27 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       resetCancel: 'Cancel',
       items: {
         received_no_invoice: {
-          label: 'Received (0/10), no invoice',
+          label: 'Received (0/10)',
           shortLabel: '0/10 • No invoice',
           description: 'Request received; manager is starting supplier matching.'
         },
         matching_unpaid: {
-          label: 'Matching (9/10), unpaid',
+          label: 'Matching (9/10)',
           shortLabel: '9/10 • Matching',
           description: 'Nine items matched; item #10 is pending sourcing.'
         },
         offer_ready_unpaid: {
-          label: 'Offer ready (10/10), unpaid',
+          label: 'Offer ready (10/10)',
           shortLabel: '10/10 • Ready to pay',
           description: 'All 10 items matched; final invoice is ready for payment.'
         },
         paid_shipping_prep: {
-          label: 'Paid (10/10), shipping waves',
+          label: 'Paid (10/10)',
           shortLabel: '10/10 • Shipping',
           description: 'Payment received; items are in dispatch and assembly.'
         },
         completed_paid: {
-          label: 'Completed & paid (10/10)',
+          label: 'Completed (10/10)',
           shortLabel: '10/10 • Completed',
           description: 'Order fully delivered and settled.'
         }
@@ -709,7 +709,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       openRequisites: 'Billing details'
     },
     statuses: {
-      processingAxisLabel: 'Request status',
+      processingAxisLabel: 'Order processing',
       paymentAxisLabel: 'Payment status',
       processing: {
         received: {

@@ -21,9 +21,10 @@ const { totals, filteredItems } = storeToRefs(orderStore)
 
 <template>
   <div class="space-y-6">
-    <ScenarioSwitcherBar class="print:hidden" />
-
-    <OrderHeroCard />
+    <div class="space-y-3">
+      <ScenarioSwitcherBar class="print:hidden" />
+      <OrderHeroCard />
+    </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       <OrderLifecycleSection class="min-w-0 lg:col-span-8" />

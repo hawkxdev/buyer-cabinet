@@ -21,7 +21,7 @@ async function handleSelectScenario(id: ScenarioId): Promise<void> {
 }
 
 async function handleConfirmReset(): Promise<void> {
-  await orderStore.resetDemo()
+  await orderStore.resetView()
   resetModalOpen.value = false
 }
 </script>
@@ -29,54 +29,46 @@ async function handleConfirmReset(): Promise<void> {
 <template>
   <section
     :aria-label="messages.scenarios.barLabel"
-    class="rounded-xl border border-default bg-default p-3.5 sm:px-4 sm:py-3.5 print:hidden"
+    class="flex flex-wrap items-center justify-between gap-2 print:hidden"
   >
-    <div class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
-            {{ messages.scenarios.barLabel }}
-          </p>
-          <p class="mt-0.5 text-xs text-muted">
-            {{ messages.scenarios.barHint }}
-          </p>
-        </div>
-
-        <UButton
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          icon="i-lucide-rotate-ccw"
-          class="min-h-11 shrink-0 sm:min-h-9"
-          data-testid="reset-demo-trigger"
-          @click="resetModalOpen = true"
-        >
-          {{ messages.scenarios.resetButton }}
-        </UButton>
-      </div>
-
-      <div
-        role="group"
-        :aria-label="messages.scenarios.barLabel"
-        class="flex flex-wrap gap-2"
+    <div
+      role="group"
+      :aria-label="messages.scenarios.barLabel"
+      class="inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg border border-default bg-elevated/70 p-0.5"
+    >
+      <UButton
+        v-for="id in SCENARIO_PRESETS"
+        :key="id"
+        color="neutral"
+        variant="ghost"
+        size="xs"
+        :aria-pressed="scenarioId === id"
+        :disabled="loading"
+        class="min-h-11 px-2.5 text-xs font-medium transition-colors sm:min-h-8"
+        :class="
+          scenarioId === id
+            ? 'bg-default text-highlighted shadow-xs ring ring-default'
+            : 'text-muted hover:text-highlighted'
+        "
+        :data-testid="`scenario-btn-${id}`"
+        @click="handleSelectScenario(id)"
       >
-        <UButton
-          v-for="id in SCENARIO_PRESETS"
-          :key="id"
-          :color="scenarioId === id ? 'primary' : 'neutral'"
-          :variant="scenarioId === id ? 'soft' : 'outline'"
-          size="sm"
-          :aria-pressed="scenarioId === id"
-          :disabled="loading"
-          class="min-h-11 text-left sm:min-h-9"
-          :data-testid="`scenario-btn-${id}`"
-          @click="handleSelectScenario(id)"
-        >
-          <span class="sm:hidden">{{ messages.scenarios.items[id].shortLabel }}</span>
-          <span class="hidden sm:inline">{{ messages.scenarios.items[id].label }}</span>
-        </UButton>
-      </div>
+        <span class="sm:hidden">{{ messages.scenarios.items[id].shortLabel }}</span>
+        <span class="hidden sm:inline">{{ messages.scenarios.items[id].label }}</span>
+      </UButton>
     </div>
+
+    <UButton
+      color="neutral"
+      variant="ghost"
+      size="xs"
+      icon="i-lucide-rotate-ccw"
+      class="min-h-11 shrink-0 text-muted hover:text-highlighted sm:min-h-8"
+      data-testid="reset-view-trigger"
+      @click="resetModalOpen = true"
+    >
+      {{ messages.scenarios.resetButton }}
+    </UButton>
 
     <UModal
       v-model:open="resetModalOpen"

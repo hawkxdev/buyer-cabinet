@@ -126,13 +126,18 @@ const preliminaryCaveatText = computed(() =>
           </span>
         </div>
 
-        <div
+        <p
           v-if="totals.isPreliminary && totals.matchedCount > 0"
-          class="rounded-r-md border-l-2 border-warning bg-warning/10 px-3 py-2.5 text-xs leading-relaxed text-default"
+          class="flex items-start gap-2 text-xs leading-relaxed text-muted"
           data-testid="summary-preliminary-caveat"
         >
-          {{ preliminaryCaveatText }}
-        </div>
+          <UIcon
+            name="i-lucide-info"
+            class="mt-0.5 size-3.5 shrink-0 text-muted"
+            aria-hidden="true"
+          />
+          <span>{{ preliminaryCaveatText }}</span>
+        </p>
       </div>
 
       <div class="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-end lg:flex-col lg:items-end">

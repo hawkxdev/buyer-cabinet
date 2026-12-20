@@ -2,7 +2,7 @@
 
 **Architecture Reference:** [ADR-0001](../../adr/0001-frontend-stack-and-architecture.md)
 **Date:** 2026-12-20
-**Status:** In Progress (Stages 1A–3 complete; Stage 4 next)
+**Status:** In Progress (Stages 1A–4 complete; Stage 5 next)
 
 ## Overview
 
@@ -54,7 +54,7 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - [x] Stage 1B: Domain Model, Two-Axis Status Machine, Dataset Adapter, Seed Data, and OrderRepository (5 tasks)
 - [x] Stage 2: Cabinet Shell, Request `#853933` Header, Two-Axis Status Visualization, Scenario Switcher, and PDF Download (5 tasks)
 - [x] Stage 3: Line Items Table & Mobile Cards, Client-to-Supplier Mapping, Pending Item, Preliminary Total, and Shipping Filters (5 tasks)
-- [ ] Stage 4: Documents View, Payer Details, Order Notes, Print Summary, and Visual/A11y Audit (5 tasks)
+- [x] Stage 4: Documents View, Payer Details, Order Notes, Print Summary, and Visual/A11y Audit (5 tasks)
 - [ ] Stage 5: Public Documentation, Backend Architecture Proposal, Final Verification, and GitHub Pages Delivery (5 tasks)
 
 ---

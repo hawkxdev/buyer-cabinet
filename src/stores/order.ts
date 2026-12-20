@@ -120,7 +120,7 @@ export const useOrderStore = defineStore('order', () => {
     }
   }
 
-  async function resetDemo(): Promise<void> {
+  async function resetView(): Promise<void> {
     loading.value = true
     error.value = null
     try {
@@ -130,7 +130,7 @@ export const useOrderStore = defineStore('order', () => {
       resetFilters()
       hydrated.value = true
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Failed to reset demo'
+      error.value = err instanceof Error ? err.message : 'Failed to reset request view'
     } finally {
       loading.value = false
     }
@@ -159,7 +159,7 @@ export const useOrderStore = defineStore('order', () => {
     hydrate,
     selectScenario,
     addComment,
-    resetDemo,
+    resetView,
     resetFilters
   }
 })

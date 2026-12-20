@@ -130,27 +130,11 @@ const calloutIconClass = computed(() => {
     aria-labelledby="request-hero-heading"
     class="overflow-hidden rounded-xl border border-default bg-default"
   >
-    <div class="space-y-5 p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold tracking-wider text-muted uppercase">
-            {{ messages.hero.requestBadge }}
-          </span>
-          <span class="inline-flex shrink-0 items-center gap-1">
-            <span class="rounded-md border border-default bg-elevated px-2 py-0.5 font-mono text-xs font-medium text-highlighted tabular-nums">
-              #{{ request.number }}
-            </span>
-            <UButton
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-              :aria-label="messages.hero.copyNumberAction"
-              class="min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 print:hidden"
-              @click="copyRequestNumber"
-            />
-          </span>
-        </div>
+    <div class="space-y-4 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold tracking-wider text-muted uppercase">
+          {{ messages.hero.requestBadge }}
+        </span>
 
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
           <span>
@@ -174,13 +158,24 @@ const calloutIconClass = computed(() => {
         </div>
       </div>
 
-      <div class="space-y-2">
-        <h1
-          id="request-hero-heading"
-          class="text-2xl font-semibold tracking-tight text-highlighted sm:text-3xl"
-        >
-          {{ messages.hero.requestTitlePrefix }}<span class="font-mono tabular-nums">{{ request.number }}</span>
-        </h1>
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <h1
+            id="request-hero-heading"
+            class="text-2xl font-semibold tracking-tight text-highlighted sm:text-3xl"
+          >
+            {{ messages.hero.requestTitlePrefix }}<span class="font-mono tabular-nums">{{ request.number }}</span>
+          </h1>
+          <UButton
+            color="neutral"
+            variant="ghost"
+            size="xs"
+            :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+            :aria-label="messages.hero.copyNumberAction"
+            class="min-h-11 min-w-11 text-muted hover:text-highlighted sm:min-h-8 sm:min-w-8 print:hidden"
+            @click="copyRequestNumber"
+          />
+        </div>
 
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <span class="font-medium text-default">{{ request.payer.name }}</span>
@@ -197,47 +192,47 @@ const calloutIconClass = computed(() => {
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-3.5 border-t border-default pt-4 md:grid-cols-2 md:gap-6">
         <div
-          class="rounded-lg border border-default bg-elevated/60 p-3.5"
+          class="min-w-0 space-y-1"
           data-testid="processing-status-panel"
         >
-          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
-            {{ messages.statuses.processingAxisLabel }}
-          </p>
-          <div class="mt-2 flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-semibold tracking-wider text-muted uppercase">
+              {{ messages.statuses.processingAxisLabel }}
+            </span>
             <UBadge
               :color="statusPresentation.processing.color"
               variant="subtle"
-              size="lg"
+              size="md"
               :icon="statusPresentation.processing.icon"
               :label="statusPresentation.processing.label"
               data-testid="processing-status-badge"
             />
           </div>
-          <p class="mt-2 text-xs leading-relaxed text-muted">
+          <p class="text-xs leading-relaxed text-muted">
             {{ statusPresentation.processing.description }}
           </p>
         </div>
 
         <div
-          class="rounded-lg border border-default bg-elevated/60 p-3.5"
+          class="min-w-0 space-y-1 border-t border-muted pt-3 md:border-t-0 md:border-l md:border-default md:pt-0 md:pl-6"
           data-testid="payment-status-panel"
         >
-          <p class="text-xs font-semibold tracking-wider text-muted uppercase">
-            {{ messages.statuses.paymentAxisLabel }}
-          </p>
-          <div class="mt-2 flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-semibold tracking-wider text-muted uppercase">
+              {{ messages.statuses.paymentAxisLabel }}
+            </span>
             <UBadge
               :color="statusPresentation.payment.color"
               variant="subtle"
-              size="lg"
+              size="md"
               :icon="statusPresentation.payment.icon"
               :label="statusPresentation.payment.label"
               data-testid="payment-status-badge"
             />
           </div>
-          <p class="mt-2 text-xs leading-relaxed text-muted">
+          <p class="text-xs leading-relaxed text-muted">
             {{ statusPresentation.payment.description }}
           </p>
         </div>
