@@ -93,7 +93,7 @@ function isRouteActive(to: string): boolean {
 
         <nav
           :aria-label="messages.nav.request"
-          class="hidden items-center gap-1 sm:flex"
+          class="hidden items-center gap-1 md:flex"
         >
           <RouterLink
             v-for="item in navItems"
@@ -165,7 +165,7 @@ function isRouteActive(to: string): boolean {
 
       <nav
         :aria-label="messages.nav.request"
-        class="grid grid-cols-3 gap-1 border-t border-muted py-1.5 sm:hidden"
+        class="grid grid-cols-3 gap-1 border-t border-muted py-1.5 md:hidden"
       >
         <RouterLink
           v-for="item in navItems"

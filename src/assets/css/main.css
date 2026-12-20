@@ -45,6 +45,18 @@
   }
 }
 
+html {
+  overflow-y: scroll;
+  background-color: var(--ui-bg-muted);
+}
+
+@supports (scrollbar-gutter: stable) {
+  html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -83,6 +95,11 @@
   body {
     background: #ffffff !important;
     color: #1c1917 !important;
+  }
+
+  html {
+    overflow-y: visible;
+    scrollbar-gutter: auto;
   }
 
   *,

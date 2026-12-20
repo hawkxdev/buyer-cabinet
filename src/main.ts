@@ -14,7 +14,13 @@ const history =
 
 const router = createRouter({
   history,
-  routes
+  routes,
+  scrollBehavior(_to, _from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+    return { top: 0 }
+  }
 })
 
 if (import.meta.hot) {
