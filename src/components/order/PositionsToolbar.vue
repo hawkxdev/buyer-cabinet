@@ -173,7 +173,7 @@ function clearSearch(): void {
     data-testid="positions-toolbar"
   >
     <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div class="w-full min-w-0 lg:max-w-md">
+      <div class="w-full min-w-0 sm:max-w-lg">
         <UInput
           v-model="searchQuery"
           type="search"

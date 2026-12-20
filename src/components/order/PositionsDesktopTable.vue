@@ -86,25 +86,27 @@ const columns = computed<TableColumn<OrderItem>[]>(() => {
                 'div',
                 {
                   class:
-                    'flex flex-wrap items-center gap-1.5 text-xs text-default'
+                    'flex items-start gap-1.5 text-xs text-default'
                 },
                 [
                   h(UIcon, {
                     name: 'i-lucide-corner-down-right',
-                    class: 'size-3.5 shrink-0 text-muted',
+                    class: 'mt-0.5 size-3.5 shrink-0 text-muted',
                     'aria-hidden': 'true'
                   }),
-                  h('span', { class: 'break-words' }, item.supplierName ?? ''),
-                  item.supplierSku
-                    ? h(
-                        'span',
-                        {
-                          class:
-                            'shrink-0 rounded border border-default bg-elevated px-1.5 py-0.5 font-mono text-[11px] font-medium text-highlighted tabular-nums'
-                        },
-                        item.supplierSku
-                      )
-                    : null
+                  h('div', { class: 'min-w-0 flex-1' }, [
+                    h('span', { class: 'break-words' }, item.supplierName ?? ''),
+                    item.supplierSku
+                      ? h(
+                          'span',
+                          {
+                            class:
+                              'ml-1.5 inline-flex align-middle rounded border border-default bg-elevated px-1.5 py-0.5 font-mono text-[11px] font-medium text-highlighted tabular-nums'
+                          },
+                          item.supplierSku
+                        )
+                      : null
+                  ])
                 ]
               )
             : h(
