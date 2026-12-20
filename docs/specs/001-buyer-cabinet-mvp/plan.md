@@ -164,11 +164,11 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - Test: `tests/components/documentsAndComments.spec.ts` — tests for document download links, copyable requisites, comment submission, and 404 recovery
 
 **Tasks:**
-- [ ] Implement `/documents` page with working `invoice-demo.pdf` download/preview, status-aware availability messaging, and print-summary trigger
-- [ ] Implement `/requisites` page presenting payer requisites with accessible copy buttons and explicit fictional-data disclaimer
-- [ ] Implement `OrderCommentsCard.vue` (persisted in `OrderRepository`, `role="status"` live feedback) and catch-all `not-found.vue` route
-- [ ] Polish `@media print`, keyboard focus rings, `prefers-reduced-motion`, and greyscale WCAG 1.4.1 contrast across all status badges
-- [ ] Write component tests and run a full visual + accessibility review on `1440px` and `390px` (light, dark, and print preview)
+- [x] Implement `/documents` page with working `invoice-demo.pdf` download/preview, status-aware availability messaging, and print-summary trigger
+- [x] Implement `/requisites` page presenting payer requisites with accessible copy buttons and explicit fictional-data disclaimer
+- [x] Implement `OrderCommentsCard.vue` (persisted in `OrderRepository`, `role="status"` live feedback) and catch-all `not-found.vue` route
+- [x] Polish `@media print`, keyboard focus rings, `prefers-reduced-motion`, and greyscale WCAG 1.4.1 contrast across all status badges
+- [x] Write component tests and run a full visual + accessibility review on `1440px` and `390px` (light, dark, and print preview)
 
 **Verification:**
 - *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass.

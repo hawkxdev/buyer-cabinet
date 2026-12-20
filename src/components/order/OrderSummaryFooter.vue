@@ -154,7 +154,7 @@ const preliminaryCaveatText = computed(() =>
           variant="outline"
           size="md"
           icon="i-lucide-download"
-          class="min-h-11"
+          class="min-h-11 print:hidden"
           :href="invoiceUrl"
           :download="request.invoice.filename"
           external

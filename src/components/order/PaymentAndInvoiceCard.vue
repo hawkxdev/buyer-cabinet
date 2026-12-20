@@ -25,15 +25,11 @@ const totalFormatted = computed(() => {
   return formatKopecksToRub(totals.value.matchedTotalKopecks, locale.value)
 })
 
-const invoiceNote = computed(() => {
-  if (!request.value.invoice) {
-    return null
+function handlePrint(): void {
+  if (typeof window !== 'undefined' && typeof window.print === 'function') {
+    window.print()
   }
-  if (locale.value === 'en') {
-    return request.value.invoice.noteEn ?? request.value.invoice.note
-  }
-  return request.value.invoice.note
-})
+}
 
 const invoiceStateColor = computed(() => {
   switch (statusPresentation.value.invoiceState) {
@@ -52,7 +48,7 @@ const invoiceStateColor = computed(() => {
 <template>
   <aside
     aria-labelledby="payment-card-heading"
-    class="rounded-xl border border-default bg-default p-5 sm:p-6 lg:sticky lg:top-24"
+    class="rounded-xl border border-default bg-default p-5 sm:p-6 lg:sticky lg:top-24 print:static"
   >
     <div class="flex flex-wrap items-start justify-between gap-2">
       <h2
@@ -124,13 +120,6 @@ const invoiceStateColor = computed(() => {
           {{ messages.paymentCard.fileLabel }}:
           <span class="font-mono text-default">{{ request.invoice.filename }}</span>
         </p>
-
-        <p
-          v-if="invoiceNote"
-          class="pt-1 text-xs leading-relaxed text-muted"
-        >
-          {{ invoiceNote }}
-        </p>
       </template>
 
       <template v-else>
@@ -152,7 +141,7 @@ const invoiceStateColor = computed(() => {
       </template>
     </div>
 
-    <div class="mt-4 space-y-2.5 border-t border-default pt-4">
+    <div class="mt-4 space-y-2.5 border-t border-default pt-4 print:hidden">
       <UButton
         v-if="request.invoice && invoiceUrl"
         color="primary"
@@ -205,6 +194,18 @@ const invoiceStateColor = computed(() => {
         class="min-h-11"
         to="/documents"
         :label="messages.hero.openDocuments"
+      />
+
+      <UButton
+        color="neutral"
+        variant="ghost"
+        size="md"
+        block
+        icon="i-lucide-printer"
+        class="min-h-11 print:hidden"
+        :label="messages.paymentCard.printSummary"
+        data-testid="payment-print-btn"
+        @click="handlePrint"
       />
     </div>
   </aside>

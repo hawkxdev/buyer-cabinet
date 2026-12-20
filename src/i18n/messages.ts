@@ -151,7 +151,6 @@ export interface MessageSchema {
     downloadPdf: string
     openPdf: string
     printSummary: string
-    trainingDisclaimer: string
     states: {
       unavailable: string
       preliminary: string
@@ -216,19 +215,24 @@ export interface MessageSchema {
     title: string
     subtitle: string
     invoiceCardTitle: string
+    invoicePreliminaryNote: string
     invoiceUnavailableTitle: string
     invoiceUnavailableDescription: string
-    trainingBadge: string
     downloadAction: string
     openAction: string
     printSectionTitle: string
     printSectionDescription: string
     printAction: string
+    printHeaderTitle: string
+    printPayerLabel: string
+    printInvoiceLabel: string
+    printTotalLabel: string
   }
   requisites: {
     title: string
     subtitle: string
-    fictionalBadge: string
+    copyAllAction: string
+    copiedAllToast: string
     fields: {
       name: string
       inn: string
@@ -237,12 +241,14 @@ export interface MessageSchema {
       email: string
     }
     copyAction: string
+    copiedLabel: string
     copiedToast: string
     copyFailedToast: string
   }
   comments: {
     title: string
     subtitle: string
+    textareaLabel: string
     placeholder: string
     submitAction: string
     emptyState: string
@@ -257,6 +263,7 @@ export interface MessageSchema {
     code: string
     title: string
     description: string
+    requestedPathLabel: string
     backToRequest: string
   }
 }
@@ -268,7 +275,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       documentTitle: 'Кабинет покупателя — Заявка №{number}',
       brandSubtitle: 'Портал заявок B2B',
       skipToContent: 'Перейти к содержимому',
-      footerNote: 'Демо-прототип кабинета покупателя · Учебные данные и реквизиты'
+      footerNote: 'Кабинет покупателя · Портал заявок B2B'
     },
     nav: {
       request: 'Заявка',
@@ -287,12 +294,12 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       en: 'EN'
     },
     scenarios: {
-      barLabel: 'Демо-сценарий состояния',
-      barHint: 'Переключайте этапы, чтобы посмотреть реакцию статусов, счёта и позиций',
-      resetButton: 'Сбросить демо',
-      resetModalTitle: 'Сбросить состояние демо?',
+      barLabel: 'Этап заявки',
+      barHint: 'Переключайте этапы для просмотра статусов, счёта и состава заявки',
+      resetButton: 'Сбросить',
+      resetModalTitle: 'Сбросить состояние заявки?',
       resetModalDescription:
-        'Будет восстановлена исходная заявка №853933 (9 из 10 позиций подобраны, счёт не оплачен), а добавленные комментарии будут удалены.',
+        'Восстановит исходное состояние заявки №853933 и очистит добавленные комментарии и фильтры.',
       resetConfirm: 'Сбросить',
       resetCancel: 'Отмена',
       items: {
@@ -492,8 +499,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       preliminaryItemNote: 'Ожидает подбора: Тройник DN160/110 45°, 4 шт.',
       downloadPdf: 'Скачать счёт (PDF)',
       openPdf: 'Открыть PDF',
-      printSummary: 'Версия для печати',
-      trainingDisclaimer: 'Учебный счёт. Не для реальных платежей.',
+      printSummary: 'Распечатать сводку',
       states: {
         unavailable: 'Не выставлен',
         preliminary: 'Предварительный',
@@ -559,39 +565,47 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       title: 'Документы по заявке',
       subtitle: 'Счёт на оплату и печатная форма заявки №{number}',
       invoiceCardTitle: 'Счёт на оплату',
+      invoicePreliminaryNote:
+        'Предварительный счёт по {matched} из {total} подобранных позиций. Сумма обновится после оценки позиции №10 («Тройник DN160/110 45°», 4 шт.).',
       invoiceUnavailableTitle: 'Счёт пока не сформирован',
       invoiceUnavailableDescription:
-        'Документ появится после того, как менеджер подберёт позиции и выставит счёт.',
-      trainingBadge: 'Учебный документ',
-      downloadAction: 'Скачать PDF',
-      openAction: 'Открыть в новой вкладке',
-      printSectionTitle: 'Печатная сводка заказа',
+        'Счёт на оплату появится после завершения подбора позиций по заявке.',
+      downloadAction: 'Скачать счёт (PDF)',
+      openAction: 'Открыть PDF',
+      printSectionTitle: 'Печатная сводка заявки',
       printSectionDescription:
-        'Подготовленная светлая версия с таблицей позиций, сроками и суммой для печати или сохранения в PDF.',
-      printAction: 'Распечатать сводку'
+        'Формирует полную спецификацию заявки №{number} со статусами, позициями и реквизитами плательщика для печати или сохранения в PDF.',
+      printAction: 'Распечатать сводку',
+      printHeaderTitle: 'Сводка по заявке №{number}',
+      printPayerLabel: 'Плательщик',
+      printInvoiceLabel: 'Счёт на оплату',
+      printTotalLabel: 'Сумма'
     },
     requisites: {
       title: 'Реквизиты плательщика',
-      subtitle: 'Данные контрагента, указанные для оформления счёта и поставки',
-      fictionalBadge: 'Вымышленные учебные реквизиты',
+      subtitle: 'Данные контрагента для выставления счёта и оформления поставки',
+      copyAllAction: 'Скопировать все реквизиты',
+      copiedAllToast: 'Все реквизиты скопированы',
       fields: {
         name: 'Наименование',
         inn: 'ИНН',
         kpp: 'КПП',
         address: 'Юридический адрес',
-        email: 'Электронная почта'
+        email: 'Email для документов'
       },
       copyAction: 'Копировать',
+      copiedLabel: 'Скопировано',
       copiedToast: 'Скопировано: {label}',
       copyFailedToast: 'Не удалось скопировать в буфер обмена'
     },
     comments: {
       title: 'Комментарии и вопросы по заявке',
-      subtitle: 'Уточнения по заменам, срокам отгрузки и документам сохраняются в браузере',
+      subtitle: 'Переписка с менеджером по заменам, срокам отгрузки и документам',
+      textareaLabel: 'Комментарий или вопрос менеджеру',
       placeholder: 'Напишите вопрос менеджеру по позициям или срокам отгрузки…',
       submitAction: 'Отправить комментарий',
-      emptyState: 'Комментариев пока нет. Задайте вопрос менеджеру выше.',
-      liveAdded: 'Комментарий добавлен и сохранён.',
+      emptyState: 'Комментариев пока нет. Задайте вопрос менеджеру ниже.',
+      liveAdded: 'Комментарий добавлен',
       liveEmptyError: 'Введите текст комментария перед отправкой.',
       roles: {
         buyer: 'Покупатель',
@@ -602,6 +616,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       code: '404',
       title: 'Страница не найдена',
       description: 'Запрошенный раздел отсутствует в кабинете покупателя. Вернитесь к активной заявке.',
+      requestedPathLabel: 'Запрошенный адрес',
       backToRequest: 'К заявке №{number}'
     }
   },
@@ -611,7 +626,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       documentTitle: 'Buyer Cabinet — Request #{number}',
       brandSubtitle: 'B2B Order Portal',
       skipToContent: 'Skip to content',
-      footerNote: 'Buyer Cabinet prototype · Fictional sample data and billing details'
+      footerNote: 'Buyer Cabinet · B2B Order Portal'
     },
     nav: {
       request: 'Request',
@@ -630,12 +645,12 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       en: 'EN'
     },
     scenarios: {
-      barLabel: 'Demo state scenario',
-      barHint: 'Switch stages to preview how statuses, invoice availability, and line items respond',
-      resetButton: 'Reset demo',
-      resetModalTitle: 'Reset demo state?',
+      barLabel: 'Request stage',
+      barHint: 'Switch stages to inspect statuses, invoice, and line items',
+      resetButton: 'Reset',
+      resetModalTitle: 'Reset request view?',
       resetModalDescription:
-        'This will restore the initial request #853933 (9 of 10 items matched, invoice unpaid) and remove added comments.',
+        'Restores the initial state of request #853933 and clears added comments and active filters.',
       resetConfirm: 'Reset',
       resetCancel: 'Cancel',
       items: {
@@ -836,7 +851,6 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       downloadPdf: 'Download invoice (PDF)',
       openPdf: 'Open PDF',
       printSummary: 'Print summary',
-      trainingDisclaimer: 'Training invoice. Not for real payments.',
       states: {
         unavailable: 'Not invoiced',
         preliminary: 'Preliminary',
@@ -901,40 +915,48 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
     documents: {
       title: 'Request Documents',
       subtitle: 'Invoice and printable summary for request #{number}',
-      invoiceCardTitle: 'Payment Invoice',
+      invoiceCardTitle: 'Invoice',
+      invoicePreliminaryNote:
+        'Preliminary invoice covering {matched} of {total} matched items. Total updates once item #10 (Reducer Tee DN160/110 45°, 4 pcs) is priced.',
       invoiceUnavailableTitle: 'No invoice issued yet',
       invoiceUnavailableDescription:
-        'The invoice document will appear here once items are matched and billed.',
-      trainingBadge: 'Training document',
-      downloadAction: 'Download PDF',
-      openAction: 'Open in new tab',
-      printSectionTitle: 'Printable Order Summary',
+        'The invoice will appear once line-item matching completes.',
+      downloadAction: 'Download invoice (PDF)',
+      openAction: 'Open PDF',
+      printSectionTitle: 'Printable request summary',
       printSectionDescription:
-        'Clean light-paper layout with line items, shipping waves, and totals for printing or saving as PDF.',
-      printAction: 'Print summary'
+        'Formats the full specification for request #{number} with statuses, line items, and payer details for paper or PDF printing.',
+      printAction: 'Print summary',
+      printHeaderTitle: 'Request #{number} Summary',
+      printPayerLabel: 'Payer',
+      printInvoiceLabel: 'Invoice',
+      printTotalLabel: 'Total'
     },
     requisites: {
       title: 'Payer Billing Details',
       subtitle: 'Counterparty details used for invoicing and delivery paperwork',
-      fictionalBadge: 'Fictional training details',
+      copyAllAction: 'Copy all details',
+      copiedAllToast: 'All billing details copied',
       fields: {
-        name: 'Company name',
+        name: 'Legal entity',
         inn: 'Tax ID (INN)',
         kpp: 'KPP',
-        address: 'Registered address',
-        email: 'Email'
+        address: 'Legal address',
+        email: 'Billing email'
       },
       copyAction: 'Copy',
+      copiedLabel: 'Copied',
       copiedToast: 'Copied: {label}',
       copyFailedToast: 'Could not copy to clipboard'
     },
     comments: {
       title: 'Comments & Questions',
-      subtitle: 'Notes on substitutions, shipping waves, and documents are saved locally in your browser',
+      subtitle: 'Messages with your account manager on substitutions, lead times, and documents',
+      textareaLabel: 'Comment or question for your account manager',
       placeholder: 'Ask your manager about item specs or shipping lead times…',
       submitAction: 'Post comment',
-      emptyState: 'No comments yet. Post a question to your manager above.',
-      liveAdded: 'Comment posted and saved.',
+      emptyState: 'No comments yet. Post a question to your manager below.',
+      liveAdded: 'Comment added',
       liveEmptyError: 'Please enter a comment before submitting.',
       roles: {
         buyer: 'Buyer',
@@ -945,6 +967,7 @@ export const MESSAGES: Record<Locale, MessageSchema> = {
       code: '404',
       title: 'Page not found',
       description: 'The requested section does not exist in this cabinet. Return to your active request.',
+      requestedPathLabel: 'Requested path',
       backToRequest: 'Back to request #{number}'
     }
   }

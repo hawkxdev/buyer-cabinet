@@ -146,7 +146,7 @@ const calloutIconClass = computed(() => {
               size="xs"
               :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
               :aria-label="messages.hero.copyNumberAction"
-              class="min-h-11 min-w-11 sm:min-h-8 sm:min-w-8"
+              class="min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 print:hidden"
               @click="copyRequestNumber"
             />
           </span>
@@ -190,7 +190,7 @@ const calloutIconClass = computed(() => {
           </span>
           <RouterLink
             to="/requisites"
-            class="inline-flex min-h-11 items-center text-xs font-medium text-primary underline-offset-4 hover:underline sm:min-h-0"
+            class="inline-flex min-h-11 items-center text-xs font-medium text-primary underline-offset-4 hover:underline sm:min-h-0 print:hidden"
           >
             {{ messages.hero.openRequisites }}
           </RouterLink>

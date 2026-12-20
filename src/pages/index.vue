@@ -3,6 +3,7 @@ import { storeToRefs } from 'pinia'
 import ScenarioSwitcherBar from '../components/layout/ScenarioSwitcherBar.vue'
 import OrderHeroCard from '../components/order/OrderHeroCard.vue'
 import OrderLifecycleSection from '../components/order/OrderLifecycleSection.vue'
+import OrderCommentsCard from '../components/order/OrderCommentsCard.vue'
 import OrderSummaryFooter from '../components/order/OrderSummaryFooter.vue'
 import PaymentAndInvoiceCard from '../components/order/PaymentAndInvoiceCard.vue'
 import PositionsDesktopTable from '../components/order/PositionsDesktopTable.vue'
@@ -20,7 +21,7 @@ const { totals, filteredItems } = storeToRefs(orderStore)
 
 <template>
   <div class="space-y-6">
-    <ScenarioSwitcherBar />
+    <ScenarioSwitcherBar class="print:hidden" />
 
     <OrderHeroCard />
 
@@ -63,21 +64,23 @@ const { totals, filteredItems } = storeToRefs(orderStore)
         </div>
       </div>
 
-      <PositionsToolbar />
+      <PositionsToolbar class="print:hidden" />
 
       <PositionsDesktopTable
         :items="filteredItems"
-        class="hidden lg:block"
+        class="hidden lg:block print:block"
         @reset-filters="orderStore.resetFilters()"
       />
 
       <PositionsMobileCards
         :items="filteredItems"
-        class="lg:hidden"
+        class="lg:hidden print:hidden"
         @reset-filters="orderStore.resetFilters()"
       />
 
       <OrderSummaryFooter />
     </section>
+
+    <OrderCommentsCard />
   </div>
 </template>

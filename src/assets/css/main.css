@@ -57,13 +57,23 @@
 }
 
 @media print {
+  @page {
+    margin: 14mm;
+  }
+
   :root,
   .dark {
     color-scheme: light;
+    --ui-primary: var(--color-teal-700);
+    --ui-warning: var(--color-amber-800);
+    --ui-success: var(--color-emerald-700);
     --ui-bg: #ffffff;
     --ui-bg-muted: #ffffff;
     --ui-bg-elevated: #f8f7f4;
+    --ui-bg-accented: #ebe8e0;
     --ui-border: #d6d3cc;
+    --ui-border-muted: #e4e0d8;
+    --ui-border-accented: #c4bfb4;
     --ui-text: #1c1917;
     --ui-text-highlighted: #0c0a09;
     --ui-text-muted: #57534e;
@@ -73,5 +83,35 @@
   body {
     background: #ffffff !important;
     color: #1c1917 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  section:not([data-testid="positions-ledger-section"]),
+  article,
+  aside,
+  tr,
+  li,
+  thead,
+  footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  section {
+    overflow: visible !important;
   }
 }
