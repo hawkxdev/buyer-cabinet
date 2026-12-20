@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F5F4F0" />
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#FFFFFF" stroke="#E4E0D8" stroke-width="2" />
+
+  <rect x="112" y="112" width="52" height="52" rx="12" fill="#0F766E" />
+  <path
+    d="M126.5 130.5L138 124L149.5 130.5V145.5L138 152L126.5 145.5V130.5Z"
+    stroke="#F6F5F2"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <path d="M126.5 130.5L138 137L149.5 130.5" stroke="#F6F5F2" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M138 137V152" stroke="#F6F5F2" stroke-width="2.4" stroke-linecap="round" />
+
+  <text x="184" y="135" fill="#57534E" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" letter-spacing="1.5">
+    B2B ORDER PORTAL
+  </text>
+  <text x="184" y="162" fill="#0C0A09" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">
+    Кабинет покупателя
+  </text>
+
+  <text x="112" y="252" fill="#0C0A09" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700">
+    Заявка на поставку №853933
+  </text>
+  <text x="112" y="302" fill="#57534E" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="400">
+    Статусы исполнения и оплаты, подбор позиций, волны отгрузки и счёт в PDF
+  </text>
+
+  <line x1="112" y1="354" x2="1088" y2="354" stroke="#E4E0D8" stroke-width="1.5" />
+
+  <text x="112" y="410" fill="#57534E" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">
+    ПРЕДВАРИТЕЛЬНАЯ СУММА
+  </text>
+  <text x="112" y="454" fill="#0C0A09" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="38" font-weight="700">
+    131 786,00 ₽
+  </text>
+  <text x="112" y="490" fill="#57534E" font-family="system-ui, -apple-system, sans-serif" font-size="18">
+    9 из 10 позиций подобраны
+  </text>
+
+  <text x="510" y="410" fill="#57534E" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">
+    ВОЛНЫ ОТГРУЗКИ
+  </text>
+  <text x="510" y="454" fill="#0C0A09" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700">
+    2–3 и 5–7 раб. дн.
+  </text>
+  <text x="510" y="490" fill="#57534E" font-family="system-ui, -apple-system, sans-serif" font-size="18">
+    Раздельные статусы заявки и оплаты
+  </text>
+
+  <rect x="860" y="408" width="228" height="60" rx="12" fill="#0F766E" />
+  <text x="974" y="446" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">
+    Счёт PDF · RU / EN
+  </text>
+</svg>
