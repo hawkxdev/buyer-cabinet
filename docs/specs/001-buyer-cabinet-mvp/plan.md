@@ -2,7 +2,7 @@
 
 **Architecture Reference:** [ADR-0001](../../adr/0001-frontend-stack-and-architecture.md)
 **Date:** 2026-12-20
-**Status:** In Progress (Stages 1A–4 complete; Stage 5 next)
+**Status:** Complete (Stages 1A–5 implemented, verified, and published on GitHub Pages)
 
 ## Overview
 
@@ -55,7 +55,7 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - [x] Stage 2: Cabinet Shell, Request `#853933` Header, Two-Axis Status Visualization, Scenario Switcher, and PDF Download (5 tasks)
 - [x] Stage 3: Line Items Table & Mobile Cards, Client-to-Supplier Mapping, Pending Item, Preliminary Total, and Shipping Filters (5 tasks)
 - [x] Stage 4: Documents View, Payer Details, Order Notes, Print Summary, and Visual/A11y Audit (5 tasks)
-- [ ] Stage 5: Public Documentation, Backend Architecture Proposal, Final Verification, and GitHub Pages Delivery (5 tasks)
+- [x] Stage 5: Public Documentation, Backend Architecture Proposal, Final Verification, and GitHub Pages Delivery (5 tasks)
 
 ---
 
@@ -190,7 +190,7 @@ The codebase separates four responsibilities: typed domain logic with two indepe
 - [x] Update `README.md` and `README.ru.md` with verified commands, reproducible deployment steps, status-model explanation, proposed server architecture (storage, API, RBAC/token access, invoices), prototype limitations, and AI usage note
 - [x] Update `AGENTS.md` and `project-guide` to reflect the implemented codebase and verified commands
 - [x] Run complete local verification (`lint`, `typecheck`, `test:run`, `build`), secret scan, and public-content check across all outgoing files
-- [ ] Publish repository and `gh-pages` static demo on GitHub, verify direct HTTPS access without authentication, verify working PDF download, and confirm zero console/network 404 errors
+- [x] Publish repository and `gh-pages` static demo on GitHub, verify direct HTTPS access without authentication, verify working PDF download, and confirm zero console/network 404 errors
 
 **Verification:**
 - *Technical:* all automated checks exit 0; live HTTPS demo loads cleanly without login, downloads `invoice-demo.pdf` (HTTP 200), displays `131 786 ₽` and 9/10 + 1 pending accurately, and emits zero console or network errors.
