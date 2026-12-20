@@ -2,210 +2,196 @@
 
 **Architecture Reference:** [ADR-0001](../../adr/0001-frontend-stack-and-architecture.md)
 **Date:** 2026-12-20
-**Status:** Planned (pre-implementation)
+**Status:** Planned (pre-implementation, aligned with B2B request workflow)
 
 ## Overview
 
-`buyer-cabinet` is a standalone buyer-facing web cabinet prototype for tracking orders, inspecting status timelines, reviewing line items and documents, and submitting order-related actions and comments. The application is designed as a self-contained static SPA built with `Vue 3.5`, `Vite 8`, `TypeScript 6`, `Tailwind CSS v4`, `@nuxt/ui v4`, `Pinia 4`, `@tanstack/vue-table v8`, `Zod 4`, and `Vitest 5`, with zero runtime dependency on external CDNs or remote demo APIs.
+`buyer-cabinet` is a standalone buyer-facing web cabinet prototype for a trading company's B2B order request workflow. Opening the application loads the buyer's active request (`№853933`) directly without authentication, showing what is happening with the request, which supplier items have been matched against the buyer's requested lines, what remains pending, the preliminary total, shipping lead times, and a working PDF invoice download.
 
-The codebase separates four responsibilities: typed domain logic (`src/domain/`), dataset ingestion and normalization (`src/data/`), an async persistence interface (`src/services/orderRepository.ts`), and thin reactive views (`src/stores/`, `src/pages/`, `src/components/`). Replacing the data source or connecting a live backend API requires swapping only the adapter or repository implementation without altering UI components.
+The codebase separates four responsibilities: typed domain logic with two independent status axes (`src/domain/`), dataset normalization and Zod validation (`src/data/`), an async repository abstraction (`src/services/orderRepository.ts`), and thin reactive views (`src/stores/`, `src/pages/`, `src/components/`). The application builds as a self-contained static SPA on `Vue 3.5`, `Vite 8`, `TypeScript 6`, `Tailwind CSS v4`, `@nuxt/ui v4`, `Pinia 4`, `Vue Router 5`, `@tanstack/vue-table v8`, `Zod 4`, and `Vitest 5`, with bundled Cyrillic typography (`@fontsource-variable/inter`) and zero external runtime CDN dependencies.
 
 ## Architectural Summary
 
-1. **Frontend Stack & UI Primitives:** `Vue 3.5` (`<script setup lang="ts">`), `Vite 8`, `TypeScript 6` (strict), `Tailwind CSS v4`, `@nuxt/ui v4` (Reka UI primitives: `UStepper`, `UTimeline`, `UTable`, `USlideover`, `UModal`, `UCommandPalette`, `UBadge`, `UTabs`, `UEmpty`), `Pinia 4`, `@tanstack/vue-table v8`, `Zod 4`, `Vitest 5`, and `ESLint 10` (`@nuxt/ui/eslint`).
-2. **Domain & Data Boundaries:**
-   - `OrderStatus` (domain status code in `src/domain/orderTypes.ts`) is decoupled from `StatusPresentation` (computed UI view model in `src/domain/orderStatus.ts`: label, semantic color, icon, stepper index, blocker flag, and available actions) so color, icon, and text remain consistent and legible in greyscale (WCAG 1.4.1).
-   - `DatasetAdapter` (`src/data/datasetAdapter.ts`) validates and normalizes incoming seed or external JSON datasets through `Zod` schemas (`src/domain/schemas.ts`).
-   - `OrderRepository` (`src/services/orderRepository.ts`) defines the async contract for order queries and mutations (`listOrders`, `getOrderById`, `transitionStatus`, `createRepeatOrder`, `cancelOrder`, `addOrderComment`, `resetDemoData`). The default `LocalStorageOrderRepository` persists changes under a versioned browser storage key with private-mode fallback (`try/catch`), enabling drop-in replacement by an HTTP API repository later.
-3. **Buyer-Centric UX & Accessibility:**
-   - **Overview (`/`):** surfaces actionable blockers (orders awaiting payment or confirmation) above summary KPI cards and recent orders.
-   - **Orders Registry (`/orders`):** instant search (order number, PO/reference number, SKU/item title) persisted in URL query and `sessionStorage`, status tabs, faceted filters, sorting, and synchronized desktop table + mobile card views backed by a single Pinia store.
-   - **Order Details (`/orders/:id`):** 6 core header attributes with one-click ID copy, explicit return navigation (`‹ К списку заказов`), horizontal macro `UStepper` + vertical event `UTimeline`, line-item breakdown, printable order summary (`@media print`), order comment thread (`role="status"`), and styled `UModal` confirmation for destructive actions (Cancel focused by default, no native `window.confirm()`).
-4. **Self-Contained Static Runtime:**
-   - Bundled Cyrillic-ready typography (`@fontsource-variable/inter`) avoids external font CDN requests.
-   - Hash routing (`createWebHashHistory()`) and relative asset base (`./`) are enabled by default so static hosting (such as GitHub Pages) handles deep links and page reloads without server rewrite rules.
+1. **Frontend Stack & Verified Compatibility Contracts:**
+   - `Vue 3.5` (`<script setup lang="ts">`, `defineModel`, reactive props destructure), `Vite 8` (`Rolldown`/`Oxc`, `base: './'`, `resolve.tsconfigPaths: true`), `Vue Router 5` (built-in `vue-router/vite` registered before `vue()`, `createWebHashHistory()` default), `Pinia 4` (setup stores with explicit `@vue/devtools-api` peer), `Zod 4`, `Vitest 5` + `@vue/test-utils` + `happy-dom`, `ESLint 10` (`@nuxt/ui/eslint` + `eslint-plugin-better-tailwindcss`).
+   - Compatibility pins: `typescript ^6.0.3` for `vue-tsc`/Volar and `@tanstack/vue-table ^8.21.3` for `@nuxt/ui v4` `UTable`.
+   - `@nuxt/ui/vite` registers Tailwind CSS v4 internally (no duplicate `@tailwindcss/vite` plugin); `tsconfig.app.json` maps `#build/ui/*` to `./node_modules/.nuxt-ui/ui/*`.
+2. **Two Independent Status Axes (`src/domain/`):**
+   - **Processing Lifecycle (`OrderProcessingStatus`):** `received` ("Заявка получена") -> `matching` ("Подбор позиций", default state for `№853933` with 9 of 10 items matched) -> `offer_ready` ("Предложение и счёт готовы") -> `confirmed` ("Согласовано, ждёт отгрузки") -> `shipping` ("Отгружается / в пути") -> `completed` ("Выполнена"), plus `cancelled` ("Отменена").
+   - **Payment Lifecycle (`PaymentStatus`, strictly decoupled from processing):** `not_invoiced` ("Счёт не выставлен"), `unpaid` ("Не оплачен", default for `№853933`), `partially_paid` ("Оплачен частично"), `paid` ("Оплачен").
+   - **Unified Presentation Selector (`resolveRequestStatusPresentation`):** returns processing label, payment label, semantic color, icon, stepper index, blocker/action-required callout, next step hint, and invoice availability from one pure function so color, icon, and text never contradict each other and stay legible in greyscale (WCAG 1.4.1).
+   - **Interactive State Switcher:** compact scenario bar allowing instant switching across 5 representative states (0/10 received + no invoice; 9/10 matching + preliminary unpaid invoice; 10/10 offer ready + unpaid invoice; 10/10 paid + preparing shipment; completed) to observe how the stepper, action banner, totals, and invoice actions react.
+3. **B2B Line-Item Mapping, Pending Handling, and Shipping Groups:**
+   - Each line item pairs the buyer's original request name (`clientName`) with the supplier's proposed item (`supplierName` + `supplierSku`), quantity, unit, kopeck-based unit price and subtotal (avoiding floating-point drift), shipping lead time (`shippingEta`), and item status (`matched` | `pending`).
+   - **Pending item presentation (item #10, `Тройник DN160/110 45°`, 4 шт.):** rendered with a calm neutral/amber "Ожидает подбора" badge and clock icon plus "Цена и срок уточняются" copy — never `0 ₽` and never a red error state.
+   - **Preliminary total (`131 786 ₽`):** clearly labelled as the preliminary sum across 9 of 10 matched items, paired with an explicit explanation that the final total and invoice will update once the remaining pending item is priced.
+   - **Split shipping lead times:** highlights and filters the two distinct shipping waves present in the order (`2-3 рабочих дня после оплаты` for items 1-7 and `5-7 рабочих дней после оплаты` for items 8-9).
+4. **Working PDF Invoice & Self-Contained Static Assets:**
+   - Static sample dataset (`src/data/seedOrder.json`, validated through `Zod` via `src/data/datasetAdapter.ts`) and sample invoice PDF (`public/documents/invoice-demo.pdf`, clearly marked as fictional/non-payable).
+   - Dedicated working download action (`download="invoice-demo.pdf"`), inline open-in-new-tab preview, and clean `@media print` order summary view.
+   - Local `@fontsource-variable/inter` typography, FOUC-free dark mode (`<head>` script with `try/catch`), `overflow-x-clip` + `min-w-0`, `tabular-nums`, and >= 44px mobile touch targets.
 
 ## Configuration Parameters
 
 | Parameter | Key / Variable | Default | Purpose |
 | --- | --- | --- | --- |
-| Build base path | `VITE_BASE_PATH` | `./` | Ensures assets resolve cleanly on root or subpath static hosts |
-| Router history mode | `VITE_ROUTER_MODE` | `hash` | `hash` for static hosting; `history` for server-configured deployments |
-| Local persistence key | `STORAGE_KEY` | `buyer-cabinet:orders:v1` | Versioned browser storage namespace for interactive demo state |
-| Seed dataset boundary | `src/data/seedOrders.json` -> `src/data/datasetAdapter.ts` | Synthetic orders dataset | Single entry point for swapping sample or external order data |
+| Build base path | `VITE_BASE_PATH` | `./` | Ensures assets and `public/documents/invoice-demo.pdf` resolve on root and subpath static hosts |
+| Router history mode | `VITE_ROUTER_MODE` | `hash` | `hash` for static hosting without server rewrites; `history` for server deployments |
+| Local persistence key | `STORAGE_KEY` | `buyer-cabinet:request:v1` | Versioned browser storage for interactive comments and scenario state with safe `try/catch` fallback |
+| Seed dataset & PDF | `src/data/seedOrder.json`, `public/documents/invoice-demo.pdf` | Synthetic request `№853933` (`131 786,00 ₽`, 9 matched + 1 pending) | Self-contained order data and downloadable PDF invoice |
 
 ## Technical Risks & Mitigations
 
-1. **Peer-dependency alignment across `Vite 8`, `@nuxt/ui 4`, and `Vitest 5`:** resolved upfront in `Stage 1A` with pinned compatible majors (`typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`) and a verified lockfile before feature code begins.
-2. **External dataset schema variations:** isolated inside `src/data/datasetAdapter.ts` and `src/domain/schemas.ts` so field or status remapping never leaks into UI components.
-3. **Desktop table vs mobile card drift:** prevented by a single filtered store selector, shared `resolveOrderStatusPresentation`, and an automated desktop/mobile parity test in `Stage 3`.
-4. **Mobile horizontal overflow or broken sticky chrome:** mitigated via `overflow-x: clip`, `min-width: 0` on flex/grid containers, >= 44px touch targets, and viewport checks at `1440px` and `390px`.
+1. **Peer-dependency alignment (`Vite 8`, `@nuxt/ui 4`, `Pinia 4`, `Vitest 5`, `ESLint 10`):** pinned compatible majors (`typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`, `@vue/devtools-api ^8.2.1`) verified in `Stage 1A` before domain code begins.
+2. **Long B2B product titles overflowing narrow viewports (`390px`):** solved via `min-w-0`, controlled wrapping (`break-words`), `overflow-x-clip`, and dedicated mobile cards sharing the exact same store selector as the desktop table.
+3. **Desktop table vs mobile cards divergence:** prevented by a single filtered Pinia selector (`useOrderStore`) and an automated parity test in `Stage 3`.
+4. **Reka UI `<Teleport>` modals and Vitest 5 defaults (`clearMocks: true`, strict async assertions):** handled with a shared test mount helper querying `document.body` via `await vi.waitFor()` and cleaning up mounted wrappers in `afterEach`.
+5. **Broken relative PDF download path on GitHub Pages subpath (`/buyer-cabinet/`):** resolved using Vite's `import.meta.env.BASE_URL` helper for `documents/invoice-demo.pdf` and verified on `vite preview` + live Pages URL.
 
 ## Stages
 
-- [ ] Stage 1A: Scaffold, Toolchain, and Build Pipeline (5 tasks)
-- [ ] Stage 1B: Domain Model, Status Machine, Dataset Adapter, and OrderRepository (5 tasks)
-- [ ] Stage 2: Cabinet Shell, Navigation, Command Search, and Overview (5 tasks)
-- [ ] Stage 3: Orders Registry, Search, Faceted Filters, and Mobile Parity (5 tasks)
-- [ ] Stage 4: Order Details, Stepper/Timeline, Actions, Print Summary, and Comments (5 tasks)
-- [ ] Stage 5: Documents, Profile, Demo Switcher, and Dataset Contract (4 tasks)
-- [ ] Stage 6: Quality Audit, Accessibility Check, Documentation, and Static Demo Delivery (5 tasks)
+- [ ] Stage 1A: Scaffold, Toolchain, Tailwind v4, `@nuxt/ui v4`, and Build Pipeline (5 tasks)
+- [ ] Stage 1B: Domain Model, Two-Axis Status Machine, Dataset Adapter, Seed Data, and OrderRepository (5 tasks)
+- [ ] Stage 2: Cabinet Shell, Request `#853933` Header, Two-Axis Status Visualization, Scenario Switcher, and PDF Download (5 tasks)
+- [ ] Stage 3: Line Items Table & Mobile Cards, Client-to-Supplier Mapping, Pending Item, Preliminary Total, and Shipping Filters (5 tasks)
+- [ ] Stage 4: Documents View, Payer Details, Order Notes, Print Summary, and Visual/A11y Audit (5 tasks)
+- [ ] Stage 5: Public Documentation, Backend Architecture Proposal, Final Verification, and GitHub Pages Delivery (5 tasks)
 
 ---
 
-<!-- === Stage 1A: Scaffold, Toolchain, and Build Pipeline === -->
-### Stage 1A: Scaffold, Toolchain, and Build Pipeline
+<!-- === Stage 1A: Scaffold, Toolchain, Tailwind v4, @nuxt/ui v4, and Build Pipeline === -->
+### Stage 1A: Scaffold, Toolchain, Tailwind v4, `@nuxt/ui v4`, and Build Pipeline
 
-**Deliverable:** Clean `Vue 3.5 + Vite 8 + @nuxt/ui v4 + Tailwind v4 + Pinia + Vitest + ESLint` application scaffold with bundled typography, hash routing default, and passing build/lint/typecheck/smoke-test checks.
+**Deliverable:** Verified pure-Vite `Vue 3.5 + Vite 8 + TypeScript 6 + Tailwind CSS v4 + @nuxt/ui v4 + Pinia 4 + Vue Router 5 + Vitest 5 + ESLint 10` scaffold with bundled Cyrillic typography, FOUC-free theme bootstrap, and green lint/typecheck/test/build checks.
 **Dependencies:** none
 **Files:**
-- Create: `package.json`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` — build, TypeScript, and Vitest (`happy-dom`) configuration
-- Create: `eslint.config.ts` — Vue, TypeScript, and `@nuxt/ui/eslint` rules
-- Create: `index.html`, `public/logo.svg`, `src/assets/css/main.css` — HTML entry, bundled `@fontsource-variable/inter`, theme tokens
-- Create: `src/main.ts`, `src/App.vue` — Vue, Pinia, Vue Router, and `@nuxt/ui` bootstrap
-- Test: `tests/smoke/app.spec.ts` — application mount smoke test
+- Create: `package.json`, `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` — pinned toolchain, `vueRouter()` before `vue()`, `ui({ fonts: false })`, `#build/ui/*` path, Vitest `happy-dom` config
+- Create: `eslint.config.ts` — Vue + TypeScript + synchronous `...nuxtUI(...)` with semantic token rules
+- Create: `index.html`, `public/logo.svg`, `src/assets/css/main.css` — `lang="ru"`, blocking `<head>` dark-mode script, bundled `@fontsource-variable/inter`, Tailwind v4 `@theme` and `@media print` base rules
+- Create: `src/main.ts`, `src/App.vue`, `src/pages/index.vue` — Vue, Pinia, Vue Router (`createWebHashHistory` default), `@nuxt/ui` `<UApp :locale="ru">`
+- Test: `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, `tests/smoke/app.spec.ts` — test environment setup and mount smoke test
 
 **Tasks:**
-- [ ] Configure `package.json`, `vite.config.ts`, `tsconfig*.json`, and `eslint.config.ts` with compatible versions and `base: './'`
-- [ ] Create `index.html` (`lang="ru"`, no external font CDNs), `public/logo.svg`, and `src/assets/css/main.css` with bundled typography and semantic color tokens
-- [ ] Implement `src/main.ts` and `src/App.vue` with `Pinia`, `@nuxt/ui`, and configurable router history (`hash` default)
-- [ ] Install dependencies, commit lockfile alignment, and add `tests/smoke/app.spec.ts`
-- [ ] Verify clean `npm run lint`, `npm run typecheck`, `npm run test:run`, and `npm run build`
+- [ ] Configure `package.json` (with compatible pins `typescript ^6.0.3`, `@tanstack/vue-table ^8.21.3`, `@vue/devtools-api ^8.2.1`, `@iconify-json/lucide`, `@fontsource-variable/inter`), `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json`, and `eslint.config.ts`
+- [ ] Create `index.html` (blocking dark-mode script with `try/catch`, `lang="ru"`, zero external font CDNs), `public/logo.svg`, and `src/assets/css/main.css` with bundled font and Tailwind v4 semantic tokens
+- [ ] Implement `src/main.ts`, `src/App.vue` (`<UApp>`), and initial placeholder route `src/pages/index.vue` with configurable hash/history routing
+- [ ] Install dependencies, create `tests/setup.ts`, `tests/helpers/mountWithApp.ts`, and `tests/smoke/app.spec.ts`
+- [ ] Verify `npm run lint`, `npm run typecheck`, `npm run test:run`, and `npm run build` exit 0 and `dist/` contains zero external font CDN URLs
 
 **Verification:**
-- *Technical:* `lint`, `typecheck`, `test:run`, and `build` exit 0; `dist/` contains zero external font CDN references.
+- *Technical:* all 4 scripts pass; `dist/` contains bundled `.woff2` fonts and zero `fonts.googleapis`/`fonts.bunny` references.
 - *Visual:* not applicable at scaffold stage.
 
-<!-- === Stage 1B: Domain Model, Status Machine, Dataset Adapter, and OrderRepository === -->
-### Stage 1B: Domain Model, Status Machine, Dataset Adapter, and OrderRepository
+<!-- === Stage 1B: Domain Model, Two-Axis Status Machine, Dataset Adapter, Seed Data, and OrderRepository === -->
+### Stage 1B: Domain Model, Two-Axis Status Machine, Dataset Adapter, Seed Data, and OrderRepository
 
-**Deliverable:** Typed order domain model, finite status transition matrix, unified status presentation selector, validated `datasetAdapter`, synthetic seed data, and `LocalStorageOrderRepository` covered by unit tests.
+**Deliverable:** Typed B2B request domain model with decoupled processing and payment status axes, exact kopeck arithmetic (`131 786,00 ₽`), validated `seedOrder.json`, static `invoice-demo.pdf`, interactive scenario presets, and `LocalStorageOrderRepository` covered by unit tests.
 **Dependencies:** Stage 1A
 **Files:**
-- Create: `src/domain/orderTypes.ts`, `src/domain/schemas.ts` — domain entities and `Zod` validation schemas
-- Create: `src/domain/orderStatus.ts`, `src/domain/orderTransitions.ts` — unified `resolveOrderStatusPresentation` selector and transition guards
-- Create: `src/data/seedOrders.json`, `src/data/datasetAdapter.ts` — realistic synthetic dataset (covering all statuses, blockers, partial shipments, documents, comments) and mapping adapter
-- Create: `src/services/orderRepository.ts` — async `OrderRepository` interface and `LocalStorageOrderRepository`
-- Test: `tests/domain/orderStatus.spec.ts`, `tests/services/orderRepository.spec.ts` — unit tests for schemas, transitions, storage fallback, and reset
+- Create: `src/domain/orderTypes.ts`, `src/domain/schemas.ts` — domain interfaces (`OrderRequest`, `OrderItem`, `OrderProcessingStatus`, `PaymentStatus`, `PayerInfo`, `InvoiceInfo`, `StatusEvent`, `OrderComment`) and `Zod` schemas
+- Create: `src/domain/orderStatus.ts`, `src/domain/money.ts` — two-axis status definitions, valid transitions, `resolveRequestStatusPresentation`, and kopeck-to-RUB currency formatting (`tabular-nums`-safe)
+- Create: `src/data/seedOrder.json`, `src/data/scenarioPresets.ts`, `src/data/datasetAdapter.ts` — clean synthetic dataset for request `№853933` (9 matched + 1 pending), 5 interactive demo state presets, and `Zod`-validated adapter
+- Create: `public/documents/invoice-demo.pdf`, `src/services/orderRepository.ts` — downloadable sample PDF invoice and async `OrderRepository` + `LocalStorageOrderRepository`
+- Test: `tests/domain/orderStatus.spec.ts`, `tests/services/orderRepository.spec.ts` — unit tests for arithmetic (`13178600` kopecks), pending item invariants, status transitions, scenario presets, and storage resilience
 
 **Tasks:**
-- [ ] Define domain types and `Zod` schemas for `Order`, `OrderItem`, `OrderStatus`, `StatusEvent`, `OrderDocument`, `OrderComment`, and `BuyerProfile`
-- [ ] Implement finite transition rules and the unified `resolveOrderStatusPresentation` selector (label, semantic tone, icon, stepper step, blocker flag, primary/secondary actions)
-- [ ] Create synthetic `src/data/seedOrders.json` (8-12 orders across all lifecycle states including unpaid blocker, split shipment, completed, and cancelled) and `datasetAdapter.ts`
-- [ ] Implement `OrderRepository` and `LocalStorageOrderRepository` with versioned storage key, safe `try/catch`, repeat order, cancellation, status advance, comments, and demo reset
-- [ ] Add and run unit tests covering schema validation, invalid transitions, selector consistency, and all repository operations
+- [ ] Define `OrderRequest`, `OrderItem` (`clientName`, `supplierName`, `supplierSku`, `shippingEta`, `status: 'matched' | 'pending'`), two-axis status enums, `Zod` schemas, and exact kopeck money formatting utilities
+- [ ] Implement `resolveRequestStatusPresentation` and status transition matrix cleanly separating processing lifecycle from payment status, including stepper steps, timeline events, action-required callouts, and invoice download availability
+- [ ] Add cleaned `src/data/seedOrder.json` (`№853933`, 9 matched items totaling `131 786,00 ₽` across two shipping lead times + item #10 pending, fictional payer details), copy `public/documents/invoice-demo.pdf`, and build `datasetAdapter.ts`
+- [ ] Create 5 realistic scenario presets (`src/data/scenarioPresets.ts`) and implement `OrderRepository` + `LocalStorageOrderRepository` with `try/catch` private-mode fallback, comment persistence, scenario switching, and reset
+- [ ] Write and run unit tests verifying kopeck totals, pending-item exclusion from priced totals without zero-price misrepresentation, two-axis presentation consistency, and repository fallback behavior
 
 **Verification:**
-- *Technical:* `npm run test:run`, `npm run typecheck`, and `npm run lint` pass with full domain and repository coverage.
-- *Visual:* not applicable (pure domain/service layer).
+- *Technical:* `npm run test:run`, `npm run typecheck`, and `npm run lint` pass with 100% pass rate on domain and repository suites.
+- *Visual:* not applicable (pure domain/data layer).
 
-<!-- === Stage 2: Cabinet Shell, Navigation, Command Search, and Overview === -->
-### Stage 2: Cabinet Shell, Navigation, Command Search, and Overview
+<!-- === Stage 2: Cabinet Shell, Request #853933 Header, Two-Axis Status Visualization, Scenario Switcher, and PDF Download === -->
+### Stage 2: Cabinet Shell, Request `#853933` Header, Two-Axis Status Visualization, Scenario Switcher, and PDF Download
 
-**Deliverable:** Responsive cabinet shell (navigation, theme toggle, `Cmd+K` quick search) and the `Overview` (`/`) landing screen with actionable blocker queue, KPI cards, and recent orders.
+**Deliverable:** Responsive buyer cabinet shell opening directly on request `№853933` (`/`), displaying payer details, both status axes (`UStepper` + `UTimeline` + payment status card + action-required banner), interactive scenario switcher, and a working PDF invoice download button.
 **Dependencies:** Stage 1B
 **Files:**
-- Create: `src/stores/orders.ts`, `src/stores/ui.ts` — Pinia stores for orders, filters, active buyer, and navigation UI
-- Create: `src/layouts/default.vue`, `src/components/layout/CabinetSidebar.vue`, `src/components/layout/CabinetNavbar.vue`, `src/components/layout/CommandSearch.vue` — cabinet layout shell
-- Create: `src/pages/index.vue`, `src/components/overview/ActionQueueCard.vue`, `src/components/overview/OverviewKpiGrid.vue` — overview screen
-- Test: `tests/components/overview.spec.ts` — tests for blocker visibility, KPI counts, and navigation
+- Create: `src/stores/order.ts`, `src/stores/ui.ts` — Pinia setup stores managing active request, selected demo scenario, filters, comments, and theme state
+- Create: `src/layouts/default.vue`, `src/components/layout/CabinetHeader.vue`, `src/components/layout/ScenarioSwitcherBar.vue` — compact responsive top navigation (`Заявка`, `Документы`, `Реквизиты`), theme toggle, and non-intrusive scenario switcher bar
+- Create: `src/components/order/OrderHeroCard.vue`, `src/components/order/OrderLifecycleSection.vue`, `src/components/order/PaymentAndInvoiceCard.vue` — request header, payer summary, horizontal `UStepper` + vertical `UTimeline`, separate payment status block, and working PDF download/preview actions
+- Modify: `src/pages/index.vue` — primary buyer request workspace (`№853933`)
+- Test: `tests/components/orderOverview.spec.ts` — tests for direct load of `№853933`, scenario switching across all 5 states, decoupled processing/payment badges, and PDF download link resolution
 
 **Tasks:**
-- [ ] Implement `useOrdersStore` and `useUiStore` connected to `OrderRepository`
-- [ ] Build cabinet shell (`default.vue`, `CabinetSidebar`, `CabinetNavbar`) with 4 primary sections (`Обзор`, `Заказы`, `Документы`, `Профиль`), light/dark theme toggle, and `overflow-x: clip` / `min-width: 0`
-- [ ] Implement `CommandSearch` (`Cmd+K`) to jump between sections and search orders by ID, PO number, or item title
-- [ ] Implement `Overview` (`/`): priority "Requires your action" block showing every unpaid/blocking order with direct CTA, 4 KPI cards, and recent orders list
-- [ ] Add component tests (including older-unpaid alongside newer-paid ordering) and inspect rendered desktop/mobile layouts
+- [ ] Implement `useOrderStore` and `useUiStore` connected to `OrderRepository` with `storeToRefs`-safe reactive getters
+- [ ] Build `default.vue` and `CabinetHeader.vue` (compact fixed top bar keeping 3 primary destinations visible on desktop and mobile with >= 44px touch targets, theme switcher, and `overflow-x-clip` / `min-w-0`)
+- [ ] Implement `ScenarioSwitcherBar.vue` allowing one-click switching between the 5 lifecycle/payment scenarios plus modal-confirmed reset (`UModal`, no `window.confirm()`)
+- [ ] Implement `OrderHeroCard.vue`, `OrderLifecycleSection.vue` (horizontal `UStepper` with `aria-current="step"`, vertical `UTimeline`, clear "what happens next" / action-required banner), and `PaymentAndInvoiceCard.vue` (separate payment badge, preliminary/final total, working `invoice-demo.pdf` download + open preview)
+- [ ] Add component tests verifying all 5 scenarios, decoupled processing vs payment states, PDF asset href generation, and inspect rendered desktop/mobile views
 
 **Verification:**
 - *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass.
-- *Visual:* rendered inspection at `1440px` and `390px` (light/dark themes, zero horizontal overflow, >= 44px touch targets).
+- *Visual:* first live browser render check at `1440px` and `390px` (light/dark mode, zero horizontal overflow, clear visual hierarchy).
 
-<!-- === Stage 3: Orders Registry, Search, Faceted Filters, and Mobile Parity === -->
-### Stage 3: Orders Registry, Search, Faceted Filters, and Mobile Parity
+<!-- === Stage 3: Line Items Table & Mobile Cards, Client-to-Supplier Mapping, Pending Item, Preliminary Total, and Shipping Filters === -->
+### Stage 3: Line Items Table & Mobile Cards, Client-to-Supplier Mapping, Pending Item, Preliminary Total, and Shipping Filters
 
-**Deliverable:** Orders registry (`/orders`) with instant search, status tabs, faceted filters, sorting, desktop table, and mobile cards synchronized through one store.
+**Deliverable:** Clear, scannable positions section showing `clientName -> supplierName` + SKU mapping, calm pending-item state for item #10, preliminary total (`131 786 ₽`) with clear caveat, search + filters by item status and shipping lead time, and desktop/mobile parity.
 **Dependencies:** Stage 2
 **Files:**
-- Create: `src/pages/orders/index.vue` — orders registry route with URL query and `sessionStorage` filter persistence
-- Create: `src/components/orders/OrdersToolbar.vue` — search input, status tabs, faceted filters, and active-filter reset
-- Create: `src/components/orders/OrdersDesktopTable.vue` — `@tanstack/vue-table` view with sorting, ID copy button, and status badges
-- Create: `src/components/orders/OrdersMobileCards.vue` — mobile card list sharing the same store and status selector
-- Test: `tests/components/ordersRegistry.spec.ts` — filtering, persistence, empty states, and desktop/mobile parity tests
+- Create: `src/components/order/PositionsToolbar.vue` — instant search (client name, supplier name, SKU), status filter chips (`Все (10)`, `Подобрано (9)`, `Ожидает подбора (1)`), shipping-wave filter (`2-3 раб. дня`, `5-7 раб. дней`), URL + `sessionStorage` sync
+- Create: `src/components/order/PositionsDesktopTable.vue` — `@tanstack/vue-table` desktop view with paired two-line client/supplier cell layout, tabular pricing, shipping ETA badges, and distinct calm styling for `pending` rows
+- Create: `src/components/order/PositionsMobileCards.vue` — responsive stacked mobile cards built on the exact same store slice for comfortable readability of long Russian B2B titles
+- Create: `src/components/order/OrderSummaryFooter.vue` — preliminary vs final total panel (`131 786,00 ₽`, `9 из 10 позиций`, explicit explanation of why the total may still change, shipping timeline summary, direct PDF download CTA)
+- Test: `tests/components/positionsSection.spec.ts` — tests for client/supplier linkage, pending item #10 rendering without `0 ₽`, filter persistence, empty states, and desktop/mobile parity
 
 **Tasks:**
-- [ ] Implement `OrdersToolbar` (search by order ID/PO/SKU, status tabs, period and delivery/payment filters, active-filter count, reset) synced with URL query and `sessionStorage`
-- [ ] Implement `OrdersDesktopTable` using `@tanstack/vue-table` with column sorting, one-click order ID copy, and unified status badges
-- [ ] Implement `OrdersMobileCards` rendering the identical filtered order slice and status presentation on narrow viewports
-- [ ] Implement predicate-based empty states ("No orders yet" vs "No orders match current filters" with one-click reset)
-- [ ] Add component tests for search persistence, faceted filtering, empty states, and strict desktop/mobile data parity
+- [ ] Implement `PositionsToolbar.vue` with search, item-status tabs, and shipping-wave filter (`2-3` vs `5-7 рабочих дней`), persisted in URL query and `sessionStorage`
+- [ ] Implement `PositionsDesktopTable.vue` (`@tanstack/vue-table`) showing clear client-request-to-supplier-offer pairing, SKU badge, quantity/unit, `tabular-nums` price/subtotal, shipping ETA, and calm non-error treatment of item #10 (`Ожидает подбора`, `Цена уточняется`)
+- [ ] Implement `PositionsMobileCards.vue` consuming the exact same filtered items selector so long product titles wrap cleanly on `390px` viewports without horizontal overflow
+- [ ] Implement `OrderSummaryFooter.vue` presenting `131 786,00 ₽` as a preliminary sum for 9 of 10 positions with an explicit notice about pending item #10 and shipping-wave breakdown
+- [ ] Write and run component tests verifying pending item #10 never displays `0 ₽`, accurate `131 786` formatting, predicate-based empty states, and strict desktop/mobile parity
 
 **Verification:**
-- *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass; parity test verifies identical counts and labels across views.
-- *Visual:* rendered inspection at `1440px` (table + toolbar) and `390px` (cards without clipping or overflow).
+- *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass; desktop/mobile parity test green.
+- *Visual:* rendered inspection of all 10 positions (including long names and item #10) on `1440px` and `390px`.
 
-<!-- === Stage 4: Order Details, Stepper/Timeline, Actions, Print Summary, and Comments === -->
-### Stage 4: Order Details, Stepper/Timeline, Actions, Print Summary, and Comments
+<!-- === Stage 4: Documents View, Payer Details, Order Notes, Print Summary, and Visual/A11y Audit === -->
+### Stage 4: Documents View, Payer Details, Order Notes, Print Summary, and Visual/A11y Audit
 
-**Deliverable:** Order detail view (`/orders/:id`) featuring 6 header attributes, horizontal `UStepper` + vertical `UTimeline`, line items, state-driven buyer actions, printable summary, and persistent order comments.
+**Deliverable:** Dedicated `Документы` (`/documents`) and `Реквизиты` (`/requisites`) views, interactive buyer comments/questions on the request, printable order summary (`@media print`), in-app 404 recovery, and full visual/a11y polish.
 **Dependencies:** Stage 3
 **Files:**
-- Create: `src/pages/orders/[id].vue` — order detail route with explicit return link (`‹ К списку заказов`) and in-cabinet 404 state
-- Create: `src/components/orders/OrderHeaderSummary.vue`, `src/components/orders/OrderLifecycleBlock.vue` — header metadata + `UStepper` and `UTimeline`
-- Create: `src/components/orders/OrderItemsTable.vue`, `src/components/orders/OrderActionsBar.vue` — line items, state-driven CTAs, muted unavailable controls with explanations, and cancellation `UModal`
-- Create: `src/components/orders/OrderCommentsPanel.vue`, `src/components/orders/OrderPrintView.vue` — comment thread (`role="status"`) and print summary (`@media print`)
-- Test: `tests/components/orderDetails.spec.ts` — tests for lifecycle rendering, modal cancellation, repeat order, comments, and missing-order state
+- Create: `src/pages/documents.vue` — documents registry with working PDF invoice download (`DEMO-853933`), open preview, training-document disclaimer, and printable order summary action
+- Create: `src/pages/requisites.vue` — full payer details (`ООО Учебный покупатель`, ИНН, КПП, адрес, email) with one-click copy buttons and fictional-data notice
+- Create: `src/components/order/OrderCommentsCard.vue`, `src/pages/not-found.vue` — persistent buyer questions/notes panel (`role="status"` live region) and catch-all 404 route with explicit return link (`‹ К заявке №853933`)
+- Modify: `src/assets/css/main.css` — refined `@media print` light-paper stylesheet hiding chrome and scenario switcher
+- Test: `tests/components/documentsAndComments.spec.ts` — tests for document download links, copyable requisites, comment submission, and 404 recovery
 
 **Tasks:**
-- [ ] Implement `OrderHeaderSummary` (order ID + PO + copy, status badge, buyer, ETA, tracking/delivery, payment) with explicit return link `‹ К списку заказов` and missing-order state
-- [ ] Implement `OrderLifecycleBlock` combining horizontal macro `UStepper` (`aria-current="step"`) and vertical event `UTimeline` with blocker callouts
-- [ ] Implement `OrderItemsTable` (SKU, title, quantity, price, subtotal, per-item status) and `OrderActionsBar` (repeat order, payment/receipt confirmation, muted unavailable actions with explanations, and styled cancellation `UModal` with Cancel focused by default)
-- [ ] Implement `OrderCommentsPanel` (persisted comments via `OrderRepository` with accessible `role="status"` live region) and `OrderPrintView` (`@media print` layout + summary export)
-- [ ] Add component tests covering lifecycle steps, modal cancellation without `window.confirm()`, repeat order creation, comments, and 404 handling
+- [ ] Implement `/documents` page with working `invoice-demo.pdf` download/preview, status-aware availability messaging, and print-summary trigger
+- [ ] Implement `/requisites` page presenting payer requisites with accessible copy buttons and explicit fictional-data disclaimer
+- [ ] Implement `OrderCommentsCard.vue` (persisted in `OrderRepository`, `role="status"` live feedback) and catch-all `not-found.vue` route
+- [ ] Polish `@media print`, keyboard focus rings, `prefers-reduced-motion`, and greyscale WCAG 1.4.1 contrast across all status badges
+- [ ] Write component tests and run a full visual + accessibility review on `1440px` and `390px` (light, dark, and print preview)
 
 **Verification:**
 - *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass.
-- *Visual:* rendered inspection of `/orders/:id` at `1440px` and `390px`, print preview, and cancellation modal focus/contrast.
+- *Visual:* browser inspection of `/`, `/documents`, `/requisites`, dark mode, print preview, and mobile `390px` with zero overflow or contrast defects.
 
-<!-- === Stage 5: Documents, Profile, Demo Switcher, and Dataset Contract === -->
-### Stage 5: Documents, Profile, Demo Switcher, and Dataset Contract
+<!-- === Stage 5: Public Documentation, Backend Architecture Proposal, Final Verification, and GitHub Pages Delivery === -->
+### Stage 5: Public Documentation, Backend Architecture Proposal, Final Verification, and GitHub Pages Delivery
 
-**Deliverable:** Aggregated documents registry (`/documents`), buyer profile and addresses (`/settings`), interactive demo controls, and public documentation of the dataset ingestion contract.
+**Deliverable:** Production-quality public documentation (`README.md`, `README.ru.md`, `AGENTS.md`, `project-guide`), reproducible local GitHub Pages deployment script (`scripts/deploy-pages.mjs`), verified build/test/security checks, and live HTTPS demo on GitHub Pages.
 **Dependencies:** Stage 4
 **Files:**
-- Create: `src/pages/documents.vue` — cross-order invoices/acts/packing slips registry with status filter and print/view links
-- Create: `src/pages/settings/index.vue`, `src/components/settings/DemoControlPanel.vue` — buyer profile, shipping addresses, theme selector, and interactive demo switcher (active buyer, simulated status transition, modal-confirmed data reset)
-- Create: `docs/specs/001-buyer-cabinet-mvp/dataset-contract.md` — schema and instructions for connecting an external JSON dataset through `datasetAdapter.ts`
-- Test: `tests/components/documentsAndDemo.spec.ts` — tests for document filtering, buyer switching, status simulation, and storage reset
+- Create: `scripts/deploy-pages.mjs` — self-contained local build and orphan `gh-pages` branch publisher
+- Modify: `README.md`, `README.ru.md` — live HTTPS demo link, verified local run/test/build commands, reproducible GitHub Pages publication steps, stack & two-axis status rationale, proposed backend architecture (order storage, REST API, access control, invoice generation/delivery), prototype limitations, and AI tool usage disclosure
+- Modify: `AGENTS.md`, `.agents/skills/project-guide/SKILL.md`, `.agents/skills/project-guide/references/kb-index.md` — updated implemented stage, verified commands, and module layout
+- Test: full `npm run lint && npm run typecheck && npm run test:run && npm run build` + `vite preview` + live HTTPS verification
 
 **Tasks:**
-- [ ] Implement `Documents` (`/documents`) with status/order filtering and quick links to order print summaries
-- [ ] Implement `Profile & Settings` (`/settings`) with buyer details, delivery address book, and theme preference (`light`/`dark`/`system`)
-- [ ] Implement `DemoControlPanel` supporting sample buyer switching, simulated next-status transitions, and modal-confirmed reset to initial seed data
-- [ ] Document `dataset-contract.md` and add tests covering documents, buyer switching, status simulation, and demo reset
+- [ ] Implement and locally verify `scripts/deploy-pages.mjs` (clean build with `base: './'`, verifying PDF download and routes under local `vite preview`)
+- [ ] Update `README.md` and `README.ru.md` with verified commands, reproducible deployment steps, status-model explanation, proposed server architecture (storage, API, RBAC/token access, invoices), prototype limitations, and AI usage note
+- [ ] Update `AGENTS.md` and `project-guide` to reflect the implemented codebase and verified commands
+- [ ] Run complete local verification (`lint`, `typecheck`, `test:run`, `build`), secret scan, and public-content check across all outgoing files
+- [ ] Publish repository and `gh-pages` static demo on GitHub, verify direct HTTPS access without authentication, verify working PDF download, and confirm zero console/network 404 errors
 
 **Verification:**
-- *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass.
-- *Visual:* rendered inspection of `/documents` and `/settings` at `1440px` and `390px`.
-
-<!-- === Stage 6: Quality Audit, Accessibility Check, Documentation, and Static Demo Delivery === -->
-### Stage 6: Quality Audit, Accessibility Check, Documentation, and Static Demo Delivery
-
-**Deliverable:** Verified, accessible application with up-to-date public documentation (`README.md`, `README.ru.md`, `AGENTS.md`, `project-guide`) and a live static demo published to GitHub Pages.
-**Dependencies:** Stage 5
-**Files:**
-- Create: `scripts/deploy-pages.mjs` — script to build `dist/` and publish static assets to an orphan `gh-pages` branch
-- Modify: `README.md`, `README.ru.md` — verified setup/run/test commands, live demo URL, and concise architecture explanation
-- Modify: `AGENTS.md`, `.agents/skills/project-guide/SKILL.md`, `.agents/skills/project-guide/references/kb-index.md` — updated project stage, commands, and module boundaries
-- Test: full `npm run lint && npm run typecheck && npm run test:run && npm run build` verification
-
-**Tasks:**
-- [ ] Run visual and accessibility checks across all screens at `1440px` and `390px` (light/dark themes, WCAG 1.4.1 greyscale status readability, keyboard navigation, `prefers-reduced-motion`, zero external CDN calls)
-- [ ] Implement and test `scripts/deploy-pages.mjs` against a clean local `vite preview` build
-- [ ] Update `README.md`, `README.ru.md`, `AGENTS.md`, and `project-guide` with verified commands, stack summary, and live demo link
-- [ ] Run final full verification (`lint`, `typecheck`, `test:run`, `build`) and verify clean outgoing tree with zero leaked secrets
-- [ ] Publish static demo to GitHub Pages (`gh-pages`) and verify the live URL loads cleanly with zero console or 404 errors
-
-**Verification:**
-- *Technical:* `lint`, `typecheck`, `test:run`, and `build` pass; zero console errors or 404s on local preview and live GitHub Pages URL.
-- *Visual:* final inspection of all 5 screens on desktop (`1440px`) and mobile (`390px`), including print view and confirmation modals.
+- *Technical:* all automated checks exit 0; live HTTPS demo loads cleanly without login, downloads `invoice-demo.pdf` (HTTP 200), displays `131 786 ₽` and 9/10 + 1 pending accurately, and emits zero console or network errors.
+- *Visual:* final live-URL check on desktop (`1440px`) and mobile (`390px`).
